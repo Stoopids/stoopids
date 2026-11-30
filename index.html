@@ -626,7 +626,7 @@ nav .nm-b.on>.s29nb,.nm-i.on>.s29nb{background:#111;color:#FFD400}
 .d27h{display:flex;gap:10px;align-items:center}.d27h small{display:block;opacity:.7}
 .d27g{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25em;background:#f5c518;color:#111}.d27g.tbd{background:rgba(255,255,255,.15);color:inherit}
 .d27c p{margin:.5em 0 0;font-size:.92em}.d27soon{opacity:.65;font-style:italic}.d27c details summary{cursor:pointer;margin-top:.4em;opacity:.8}
-/*<S26N-DRAFT-RECAP>*/.dgo{text-align:center;padding:48px 16px}.dgo p{opacity:.75;margin:.8em 0 0}.dgob{display:inline-block;font-size:1.25em;padding:16px 28px;text-decoration:none;max-width:100%;box-sizing:border-box}.droom{font-size:.9em;margin:0 0 .6em}.rcw{margin-top:18px}.rcw h2{margin:.4em 0}.rcl{display:grid;gap:8px}.rci{min-width:0}.rci small{opacity:.7}.rci p{overflow-wrap:anywhere;white-space:pre-line}.rcnone{text-align:center;opacity:.7;font-style:italic;padding:20px}/*</S26N-DRAFT-RECAP>*/
+/*<S26N-DRAFT-RECAP>*/.dgo{text-align:center;padding:48px 16px}.dgo p{opacity:.75;margin:.8em 0 0}.dgob{display:inline-block;font-size:1.25em;padding:16px 28px;text-decoration:none;max-width:100%;box-sizing:border-box}.droom{font-size:.9em;margin:0 0 .6em}.rcw{margin-top:18px}.rcw h2{margin:.4em 0}.rcl{display:grid;gap:8px}.rci{min-width:0;max-width:100%}.rci small{opacity:.7}.rci h3{overflow-wrap:anywhere;line-height:1.25}.rci p{overflow-wrap:anywhere;white-space:pre-line}.rci .rcp{display:flex;flex-flow:row wrap;align-items:center;gap:4px;margin:4px 0 2px;max-width:100%;min-width:0}.rci .rcp .pill{flex:0 1 auto;margin:0;max-width:100%;min-width:0;box-sizing:border-box;font-size:12px;line-height:1.35;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcnone{text-align:center;opacity:.7;font-style:italic;padding:20px}/*</S26N-DRAFT-RECAP>*/
 /*</S26D-DRAFT>*/
 /*<S26E-BIG-LOADER>*/ /* 3x loader: ball = --bs (120px desktop, shrinks with vw on phones); every px of the old 30px loader is scaled by --bs/30 */
 .bl{--bs:clamp(56px,22vw,120px);gap:calc(var(--bs)*.27);padding:calc(var(--bs)*.85) 0 calc(var(--bs)*.65);max-width:100%;overflow:hidden}
@@ -983,7 +983,7 @@ main,#main{padding-top:6px!important}
   </div>
 </section><!--</CHAT>-->
 <footer id="foot"></footer>
-<script src="shared/ui.js?v=1.86.25"></script>
+<script src="shared/ui.js?v=1.86.26"></script>
 <script src="archive.js?v=1"></script>
 <script>
 /*<S25-SHARED>*/
@@ -2495,7 +2495,22 @@ const D27_START='2026-11-01T13:00:00Z',D27_OWNERS=8,D27_ROUNDS=8,D27_TOTAL=D27_O
 function d27Done(){const r=DRAFT27_RESULTS;if(!r)return false;const t=r.draft_completed_at||r.completed_at,ms=t?Date.parse(t):NaN;
   return isFinite(ms)&&ms>=Date.parse(D27_START)&&Array.isArray(r.picks)&&r.picks.length===D27_TOTAL}
 /* Weekly write-ups for the Recap tab: Monday recaps + milestone specials. Newest first by date. Add entries like {date:'2026-11-09',title:'Week 1',kind:'weekly',body:'...'} (kind 'weekly' | 'special'). body is plain text (escaped). */
-const RECAPS=[{date:'2026-11-23',title:'Week 3',kind:'weekly',body:`Nov 16-22. Jim left the tie and has first alone on 38. Mark fell out of it into a tie on 37 with Kurt and Ken. Jake has 36, Murf 32, and Paul and Scotty are tied on 30. Scotty went from 18 to 30. Points this week: Kurt 12, Scotty 12, Jake 11, Jim 10, Ken 10, Mark 9, Murf 7, Paul 5.
+const RECAPS=[{date:'2026-11-30',title:'Monday Recap: Nov 23–29',kind:'weekly',pills:['1 Kurmoji 55 +18','2 Nasty Peacock 50 +12','T-3 Dirty Draymond 48 +11','T-3 Kentut 48 +11','5 Stock Rising 45 +9','6 En Fuego 44 +14','7 Cockchalkrock 43 +11','8 Party Paul 38 +8'],body:`Nov 23-29. Kurmoji up 1 and took the lead from Nasty by 5. En Fuego up 1. Nasty down 1. Murf down 1. Points this week: Kurt 18, Scotty 14, Jim 12, Mark 11, Ken 11, Murf 11, Jake 9, Paul 8.
+
+Best team: Kurmoji's Louisville, 4-0. Worst team: Kentut's Vermont, 0-4.
+
+Biggest roster upset: Paul's Wichita St beat Nasty's Kentucky 73-71 on Nov 27 (NET 70 vs 28).
+
+Pullups: 8 bets settled, none a wash. Paul went 3-5. Ken owes him 5 on High Point's threes, Kurt owes him 5 on South Carolina +10.5, and Mark owes him 5 on App State +6.5. Paul owes Kurt 10 on Arizona covering 4, 5 on Marquette +5.5, 5 on Virginia -8.5, and 10 on the Vikings -7. He owes Jake 5 on the Wichita St under. Kurt went 4-1, Jake went 1-0, Ken went 0-1, and Mark went 0-1. Jim, Murf, and Scotty did not settle a bet. 21 are still open.
+
+Kurmoji: Louisville went 4-0 and Virginia is 9-0. Welcome to first place; the view is nice, try not to look down.
+Nasty: Arizona went 3-0, but Kentucky got clipped by Paul's Wichita St and the lead went with it. Peacock needs a nap.
+Dirty Draymond: Alabama, Tulsa and Akron all went 1-2. The Poole Party is more of a poolside nap.
+Kentut: Vermont went 0-4 this week. Somebody check on Vermont.
+Stock: Texas is 8-0 but Tennessee St is 2-4. Stock Rising, one roster spot at a time.
+En Fuego: Colgate and Boise St both went 3-0, climbing a spot, while Purdue lost twice. Fuego, with a small smoke alarm.
+Murf: Michigan went 1-2 and Murf slid to 7th. Cockchalkrock needs a new tune.
+Paul: Wichita St beat Kentucky, but UConn and Iowa State combined for 1-3. Still 8th, but the upset was glorious.`},{date:'2026-11-23',title:'Week 3',kind:'weekly',body:`Nov 16-22. Jim left the tie and has first alone on 38. Mark fell out of it into a tie on 37 with Kurt and Ken. Jake has 36, Murf 32, and Paul and Scotty are tied on 30. Scotty went from 18 to 30. Points this week: Kurt 12, Scotty 12, Jake 11, Jim 10, Ken 10, Mark 9, Murf 7, Paul 5.
 
 Best team: Jake's UCLA, 3-0 by a combined 80 (105-66 Long Beach St, 75-71 Fullerton, 85-48 Delaware). Worst team: Mark's UC Irvine, 0-3 by a combined 11 (61-65 Stanford, 64-67 San Diego, 68-72 LMU).
 
@@ -2544,7 +2559,8 @@ Scotty: his Gonzaga beat his Purdue, and Colgate is still on zero.`}];
 function vDraftTab(){return vDraft27()}   /* s26s: STOOPIDS drafted by hand; board always shows, no gate, no draft-room button */
 function vRecap(){/*<S27-RECAP> weekly write-ups first (newest first), then the draft grades, then the draft board (was the Draft tab) */
   const L=RECAPS.filter(x=>x&&x.title).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  const list=L.length?'<div class="rcl">'+L.map(x=>`<article class="card rci"><small>${esc(x.kind==='special'?'Special':'Weekly')}${x.date?' · '+esc(fmtDate(String(x.date).slice(0,10))):''}</small><h3>${esc(x.title)}</h3><p>${esc(x.body||'')}</p></article>`).join('')+'</div>':'<div class="card note rcnone">No weekly write-ups yet. The first one comes after opening week.</div>';
+  const pills=x=>(Array.isArray(x.pills)&&x.pills.length)?'<div class="rcp">'+x.pills.map(p=>`<span class="pill">${esc(p)}</span>`).join('')+'</div>':'';
+  const list=L.length?'<div class="rcl">'+L.map(x=>`<article class="card rci"><small>${esc(x.kind==='special'?'Special':'Weekly')}${x.date?' · '+esc(fmtDate(String(x.date).slice(0,10))):''}</small><h3>${esc(x.title)}</h3>${pills(x)}<p>${esc(x.body||'')}</p></article>`).join('')+'</div>':'<div class="card note rcnone">No weekly write-ups yet. The first one comes after opening week.</div>';
   return `${/*STEP7-RECAP*/typeof SHARED_UI!=='undefined'&&SHARED_UI.weeklySection?SHARED_UI.weeklySection(RECAPS,{e:esc,fmtDate}):`<section class="rcw"><h2>📰 Weekly write-ups</h2>${list}</section>`}<section class="d27"><h2 class="d27r">🎓 Draft grades</h2><div class="d27cs">${d27Cards()}</div></section>`+vDraft27()}/*</S27-RECAP>*/
 /*</S26N-DRAFT-RECAP>*/
 function vDraft27(){const rows=d27Board();
