@@ -177,7 +177,9 @@
    "missing_alt_color": [],
    "missing_logo": []
   },
-  "warnings": [],
+  "warnings": [
+   "REFRESH FAILED (showing last good data from 2026-11-30T14:23:56+00:00): TypeError: 'NoneType' object is not subscriptable"
+  ],
   "sources": {
    "scores": "ESPN public scoreboard API (primary); ncaa.com via ncaa-api.henrygd.me relay (fallback)",
    "odds": "ESPN core odds API (DraftKings closing line preferred)",
@@ -291,6 +293,11 @@
     "ok_day": "2026-11-30"
    },
    "at": "2026-11-30T14:24:30Z"
+  },
+  "refresh_error": {
+   "message": "TypeError: 'NoneType' object is not subscriptable",
+   "first_seen_utc": "2026-12-01T04:52:10+00:00",
+   "last_good_utc": "2026-11-30T14:23:56+00:00"
   }
  },
  "owners": [
