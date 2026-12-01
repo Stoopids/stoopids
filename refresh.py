@@ -89,9 +89,26 @@ def http_text(url, tries=3, timeout=30):
 def jload(p, default=None):
     try:
         with open(p) as f:
-            return json.load(f)
+            raw = f.read()
+        if raw.lstrip().startswith("window.LEAGUE"):
+            return json.loads(raw[raw.index("{") : raw.rindex("}") + 1])
+        return json.loads(raw)
     except Exception:
         return default
+
+
+def bind_espn(cfg):
+    """Sport feeds come from the league config. Missing keys keep the built-in college-hoops URLs."""
+    global ESPN, ESPN_V2, CORE, NCAA_RELAY
+    e = (cfg or {}).get("espn") or {}
+    if e.get("site_root"):
+        ESPN = e["site_root"]
+    if e.get("v2"):
+        ESPN_V2 = e["v2"]
+    if e.get("core"):
+        CORE = e["core"]
+    if e.get("ncaa_relay"):
+        NCAA_RELAY = e["ncaa_relay"]
 
 
 def jsave(p, obj):
@@ -516,11 +533,12 @@ def _refresh():
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--asof", help="pretend today is YYYY-MM-DD (ET)")
     ap.add_argument("--out", help="output dir")
-    ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
+    ap.add_argument("--config", default=os.path.join(HERE, "league.config.js"))
     ap.add_argument("--overrides", default=os.path.join(HERE, "overrides.json"))
     a = ap.parse_args()
 
     cfg = jload(a.config)
+    bind_espn(cfg)
     out_dir = a.out or HERE
     if a.demo:
         deep_merge(cfg, jload(os.path.join(HERE, "demo_config.json")))
