@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "app": "",
+    "league": "",
+    "season": "",
+    "mode": "live",
+    "games_loaded": 0,
+    "final_games": 0,
+    "roster_source": "",
+    "sheet_ok": false,
+    "standings_ok": false,
+    "warnings": [],
+    "points": {},
+    "rules": {},
+    "redraft": null,
+    "overrides_active": {},
+    "field": {},
+    "games_view": {}
+  },
+  "owners": [],
+  "teams": {},
+  "records": {},
+  "team_games": {},
+  "checklist": {},
+  "upset_audit": [],
+  "conf_audit": [],
+  "bets": [],
+  "games": [],
+  "cat_labels": {},
+  "windows": {},
+  "ranks": {}
+}
