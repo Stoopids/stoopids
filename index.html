@@ -4074,7 +4074,11 @@ function nflParse(j){return ((j&&j.events)||[]).map(ev=>{const c=(ev.competition
   let day='';try{day=S25.etDay(ev.date)}catch(e){}
   return {id:String(ev.id),start:ev.date||'',day,status,away,home,line,neutral:!!c.neutralSite,kind:'nfl',_lv:status==='live'?{detail:ty.shortDetail||'Live'}:null}}).filter(Boolean)}
 function nflLoad(force){if(NFL.busy)return;if(!force&&NFL.st==='ok'&&Date.now()-NFL.at<60000)return;NFL.busy=1;if(NFL.st!=='ok')NFL.st='load';
-  fetch(S25.ESPN+'football/nfl/scoreboard',{credentials:'omit',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{NFL.list=nflParse(j);NFL.st='ok';NFL.at=Date.now()}).catch(()=>{if(NFL.st!=='ok')NFL.st='err'}).then(()=>{NFL.busy=0;if(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'&&typeof render==='function')render()})}
+  const base=S25.ESPN+'football/nfl/scoreboard',grab=u=>fetch(u,{credentials:'omit',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  grab(base).then(j=>{const year=(j.season&&j.season.year)||'',type=(j.season&&j.season.type)||2,week=(j.week&&j.week.number)||1,urls=[];
+    const add=(st,w)=>urls.push(base+'?seasontype='+st+'&week='+w+(year?'&dates='+year:''));
+    if(type===3){for(let w=week;w<=5;w++)add(3,w)}else if(type>3)urls.push(base);else{for(let w=week;w<=18;w++)add(2,w);for(let w=1;w<=5;w++)add(3,w)}
+    return Promise.all(urls.map(u=>grab(u).catch(()=>({events:[]}))))}).then(arr=>{const seen={},events=[];(arr||[]).forEach(x=>((x&&x.events)||[]).forEach(ev=>{if(ev&&ev.id&&!seen[ev.id]){seen[ev.id]=1;events.push(ev)}}));if(!events.length)throw 0;NFL.list=nflParse({events});NFL.st='ok';NFL.at=Date.now()}).catch(()=>{if(NFL.st!=='ok')NFL.st='err'}).then(()=>{NFL.busy=0;if(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'&&typeof render==='function')render()})}
 function nflChip(s){const bg='#'+(s.color||'3a4256'),fg=textOn(bg),ini=esc(initials(s.short||s.name)),logo=s.logo?`<img src="${esc(s.logo)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=nologo>${ini}</span>'">`:`<span class="nologo" aria-hidden="true">${ini}</span>`;
   const url='https://www.espn.com/nfl/team/_/id/'+encodeURIComponent(s.id),rec=s.rec?`<span class="grec">${esc(s.rec)}</span>`:'';
   return `<a class="chip big" href="${url}" target="_blank" rel="noopener" title="${esc(s.name)}" onclick="event.stopPropagation()" style="background:${bg};color:${fg}">${logo}<span class="cn one">${esc(s.short)}</span>${rec}</a>`}
@@ -4114,7 +4118,7 @@ function vNfl(){nflCss();if(!NFL.st){NFL.st='load';nflLoad();return '<div class=
   if(NFL.q){const q=NFL.q.toLowerCase();list=list.filter(g=>[g.away,g.home].some(s=>((s.short||'')+' '+(s.name||'')+' '+(s.abbr||'')).toLowerCase().includes(q)))}
   if(NFL.mode!=='scores')list.sort((a,b)=>String(a.start).localeCompare(String(b.start)));
   let h=`<div class="nfl-wrap"><div class="nfl-bar" role="group" aria-label="NFL view"><button type="button" class="nfl-pill${NFL.mode!=='scores'?' on':''}" aria-pressed="${NFL.mode!=='scores'}" onclick="NFL.mode='upcoming';render()">Upcoming</button><button type="button" class="nfl-pill${NFL.mode==='scores'?' on':''}" aria-pressed="${NFL.mode==='scores'}" onclick="NFL.mode='scores';render()">Past games</button><input type="search" class="nfl-q" aria-label="Search teams" placeholder="Search" value="${esc(NFL.q)}" onchange="NFL.q=this.value.trim();render()"><button type="button" class="nfl-pill" aria-label="Refresh NFL games" onclick="nflLoad(true)">&#8635; Refresh</button></div>`;
-  if(!list.length)return h+'<div class="card">'+(NFL.list.length?'Nothing matches that search.':NFL.mode==='scores'?'No finished NFL games on this week’s slate.':'No upcoming NFL games on this week’s slate.')+'</div></div>';
+  if(!list.length)return h+'<div class="card">'+(NFL.q?'Nothing matches that search.':NFL.mode==='scores'?'No finished NFL games on this week’s slate.':'No upcoming NFL games on this week’s slate.')+'</div></div>';
   let cur=null;list.forEach(g=>{const k=gKey(g);if(k!==cur){if(cur!==null)h+='</div>';cur=k;h+=`<div class="gday">${esc(s29eDayPfx(k)+etLabel(k))}</div><div class="ggrid">`}h+=nflCard(g)});
   if(cur!==null)h+='</div>';return h+'</div>'}
 function obToggle(){
