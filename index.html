@@ -4235,11 +4235,13 @@ let NJ_SELF=0;const njScroll=y=>{NJ_SELF=Date.now();window.scrollTo(0,Math.max(0
 const NJ_KEYS=['data-bid','data-gid','data-pid','data-n','id'];
 function njSel(e){for(const k of NJ_KEYS){const v=e.getAttribute(k);if(v)return k==='id'?'#'+CSS.escape(v):'['+k+'="'+CSS.escape(v)+'"]'}return e.matches('#main .card')?'#main .card':null}
 let NJ_TAP={e:null,t:0};document.addEventListener('click',ev=>{const m=document.getElementById('main'),k=ev.target&&ev.target.closest&&ev.target.closest('[data-bid],[data-gid],[data-pid],[data-n],[id],#main .card');NJ_TAP={e:k&&m&&m.contains(k)?k:null,t:Date.now()}},true);
-function njTake(){if(window.scrollY<1)return null;const m=document.getElementById('main');
-  if(NJ_TAP.e&&NJ_TAP.e.isConnected&&Date.now()-NJ_TAP.t<1500&&m){const sel=njSel(NJ_TAP.e),r=NJ_TAP.e.getBoundingClientRect();if(sel&&r.height)return {y:window.scrollY,a:[{sel,i:[...document.querySelectorAll(sel)].indexOf(NJ_TAP.e),top:r.top}]}}
-  const out=[],cnt={};for(const e of document.querySelectorAll('[data-bid],[data-gid],[data-pid],[data-n],[id],#main .card')){if(e.closest('#chat,#nbtoast,#s24t,#betc'))continue;const sel=njSel(e);if(!sel)continue;cnt[sel]=(cnt[sel]||0)+1;const r=e.getBoundingClientRect();if(!r.height||r.bottom<=0||r.top>=innerHeight)continue;out.push({sel,i:cnt[sel]-1,top:r.top});if(out.length>=12)break}
-  return {y:window.scrollY,a:out}}
-function njPut(k){if(!k)return;const ds=[];for(const x of k.a){const e=document.querySelectorAll(x.sel)[x.i];if(e)ds.push(e.getBoundingClientRect().top-x.top)}
+function njDeskMain(){const m=document.getElementById('main');if(!m||!document.body.classList.contains('hdr-away'))return null;const sub=m.querySelector(':scope>.tabs.ob-seg.ob-desk');return sub&&sub.getClientRects().length?m:null}
+function njTake(){const desk=njDeskMain(),m=document.getElementById('main'),y=desk?desk.scrollTop:(window.scrollY||0);if(y<1)return null;
+  if(NJ_TAP.e&&NJ_TAP.e.isConnected&&Date.now()-NJ_TAP.t<1500&&m&&(!desk||m.contains(NJ_TAP.e))){const sel=njSel(NJ_TAP.e),r=NJ_TAP.e.getBoundingClientRect();if(sel&&r.height)return {desk:desk?1:0,y,a:[{sel,i:[...document.querySelectorAll(sel)].indexOf(NJ_TAP.e),top:r.top}]}}
+  const out=[],cnt={};for(const e of document.querySelectorAll('[data-bid],[data-gid],[data-pid],[data-n],[id],#main .card')){if(e.closest('#chat,#nbtoast,#s24t,#betc'))continue;if(desk&&!m.contains(e))continue;const sel=njSel(e);if(!sel)continue;cnt[sel]=(cnt[sel]||0)+1;const r=e.getBoundingClientRect();if(!r.height||r.bottom<=0||r.top>=innerHeight)continue;out.push({sel,i:cnt[sel]-1,top:r.top});if(out.length>=12)break}
+  return {desk:desk?1:0,y,a:out}}
+function njPut(k){if(!k)return;const desk=k.desk?njDeskMain():null;const ds=[];for(const x of k.a){const e=document.querySelectorAll(x.sel)[x.i];if(e)ds.push(e.getBoundingClientRect().top-x.top)}
+  if(desk){if(!ds.length){if(Math.abs(desk.scrollTop-k.y)>=1)desk.scrollTop=k.y;return}let best=ds[0],bn=0;for(const d of ds){const c=ds.filter(z=>Math.abs(z-d)<=2).length;if(c>bn||(c===bn&&Math.abs(d)<Math.abs(best))){bn=c;best=d}}if(Math.abs(best)>=1)desk.scrollTop=Math.max(0,desk.scrollTop+best);return}
   if(!ds.length){if(Math.abs(window.scrollY-k.y)>=1)njScroll(k.y);return}
   let best=ds[0],bn=0;for(const d of ds){const c=ds.filter(z=>Math.abs(z-d)<=2).length;if(c>bn||(c===bn&&Math.abs(d)<Math.abs(best))){bn=c;best=d}}
   if(Math.abs(best)>=1)njScroll(window.scrollY+best)}
@@ -4276,11 +4278,13 @@ addEventListener('resize',()=>{try{pinNavH()}catch(e){}});
     if(y>=line-2)passed=true;
     if(!passed||y<1)return;
     var nh=Math.ceil(n.getBoundingClientRect().height),next=Math.max(0,Math.round(y-line));
+    var pre=document.getElementById('main'),holdEl=null,holdAt=0,deskPane=false;
+    if(pre){var sub=[...pre.querySelectorAll(':scope>.tabs.ob-seg.ob-desk')].find(function(el){return el.getClientRects().length});if(sub){deskPane=true;holdEl=pre.querySelector('h2.b27-allh')||pre.querySelector('h2')||pre.querySelector('.card');if(holdEl)holdAt=holdEl.getBoundingClientRect().top}}
     away=true;
     document.body.classList.add('hdr-away');
     hold(true,nh);
     try{pinNavH()}catch(e){}
-    if(deskBets()){var m=document.getElementById('main');if(m)m.scrollTop=0;next=0}
+    if(deskBets()){var m=document.getElementById('main');if(m)m.scrollTop=0;next=0;if(deskPane&&holdEl&&m){var shift=holdEl.getBoundingClientRect().top-holdAt;if(shift>1)m.scrollTop=shift}}
     if(Math.abs((window.scrollY||0)-next)>1)window.scrollTo(0,next);
     lastY=window.scrollY||0;
   }
@@ -4303,7 +4307,15 @@ addEventListener('resize',()=>{try{pinNavH()}catch(e){}});
   },{passive:true});
   addEventListener('wheel',function(e){
     if(mute||!away)return;
-    if(e.deltaY<0&&deskBets()){var m=document.getElementById('main');if(m&&m.scrollTop<=0)show(false);return}
+    var m=document.getElementById('main');
+    var sub=m&&[...m.querySelectorAll(':scope>.tabs.ob-seg.ob-desk')].find(function(el){return el.getClientRects().length});
+    if(sub&&m){
+      var bar=e.target&&e.target.closest&&(e.target.closest('#main>.tabs.ob-seg')||e.target.closest('#nav'));
+      if(bar){if(e.deltaY<0&&m.scrollTop<=0){show(false);return}m.scrollTop+=e.deltaY;return}
+      if(e.deltaY<0&&m.scrollTop<=0)show(false);
+      return;
+    }
+    if(e.deltaY<0&&deskBets()){var m2=document.getElementById('main');if(m2&&m2.scrollTop<=0)show(false);return}
     if((window.scrollY||0)<=0&&e.deltaY<0)show(false);
   },{passive:true});
   var ty=0;
