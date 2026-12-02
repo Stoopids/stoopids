@@ -90,7 +90,8 @@ def jload(p, default=None):
     try:
         with open(p) as f:
             raw = f.read()
-        if raw.lstrip().startswith("window.LEAGUE"):
+        # league.config.js starts with a comment, then "window.LEAGUE = {...};"
+        if "window.LEAGUE" in raw.split("{", 1)[0]:
             return json.loads(raw[raw.index("{") : raw.rindex("}") + 1])
         return json.loads(raw)
     except Exception:
