@@ -80,7 +80,7 @@ S25.dateFrom=function(text,createdDay){
   return {d:ymd(best.y,mo,d),raw:m[0]};
 };
 const STOP_L=/^(the|that|will|would|he|she|they|i|says?|bets?|thinks?|a|an|on|and|if)$/i;
-const STOP_R=/^(on|in|at|by|for|tonight|today|straight|with|when|this|next|to|game|is|and|-|—|\(.*|in\b.*)$/i;
+const STOP_R=/^(on|in|at|by|for|tonight|today|straight|with|when|this|next|to|open|game|is|and|-|—|\(.*|in\b.*)$/i;
 const NOT_GAME=/\b(pool|standings|fantasy|draft|record|season|minutes|hrs?|home runs?|tds?|touchdowns?|pitcher|squares|series|per game|derby|all star|yards|int'?s|score more points head|lifetime|title|ff|first half|second half|1st half|2nd half|halftime|quarter|player)\b/i;
 const NUM=String.raw`(\d{1,3}(?:\.\d)?|\.5)`;
 const ws=s=>s.trim().split(/\s+/).filter(Boolean);
@@ -145,9 +145,8 @@ S25.result=function(r,ts,os){
 /* ===== ESPN matching ===== */
 const ALIAS={uva:'virginia',unc:'north carolina',iu:'indiana',ou:'oklahoma',bama:'alabama',vt:'virginia tech','mich st':'michigan state','miss st':'mississippi state',msu:'michigan state',"l'ville":'louisville',lville:'louisville',boilers:'purdue',hoosiers:'indiana',badgers:'wisconsin',wiscy:'wisconsin',vandy:'vanderbilt',vikes:'vikings','t-wolves':'timberwolves',wolves:'timberwolves',dubs:'warriors','49s':'49ers',niners:'49ers',sixers:'76ers',cownboys:'cowboys',kansa:'kansas',zags:'gonzaga',cuse:'syracuse',nova:'villanova',pitt:'pittsburgh',ucsb:'uc santa barbara','uc-irvine':'uc irvine'};
 const norm=s=>{s=String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[.]/g,'').replace(/\bst$/,'state').replace(/[^a-z0-9' -]/g,' ').replace(/\s+/g,' ').trim();return ALIAS[s]||s};
-function teamScore(q,tm){if(!tm)return 0;const qn=norm(q);if(!qn)return 0;
-  const ex=[tm.location,tm.shortDisplayName,tm.nickname,tm.abbreviation,tm.displayName].map(norm);if(ex.includes(qn))return 3;
-  if(norm(tm.name)===qn)return 2;const dn=norm(tm.displayName);return dn.startsWith(qn+' ')||dn.endsWith(' '+qn)?1:0}
+function teamScore(q,tm){if(!tm)return 0;const hit=qn=>{if(!qn)return 0;const ex=[tm.location,tm.shortDisplayName,tm.nickname,tm.abbreviation,tm.displayName].map(norm);if(ex.includes(qn))return 3;if(norm(tm.name)===qn)return 2;const dn=norm(tm.displayName);return dn.startsWith(qn+' ')||dn.endsWith(' '+qn)?1:0};
+  const qn=norm(q),s=hit(qn);if(s)return s;const cut=String(q||'').replace(/\s+open$/i,'').trim();return cut&&norm(cut)!==qn?hit(norm(cut)):0}
 S25.match=function(sb,r){
   let best=null;for(const ev of (sb&&sb.events)||[]){const c=ev.competitions&&ev.competitions[0];const cs=(c&&c.competitors)||[];if(cs.length!==2)continue;
     for(const [i,j] of [[0,1],[1,0]]){const a=teamScore(r.t,cs[i].team),b=teamScore(r.o,cs[j].team);if(a&&b&&(!best||a+b>best.s)){
