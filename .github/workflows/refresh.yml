@@ -2,13 +2,17 @@
 name: refresh-stoopids
 on:
   schedule:
-    # Proposed cadence (inactive until this branch is on main): every 10 min.
-    # Was */15 (~96 runs/day). */10 is ~144 runs/day, still one public ESPN read plus a commit only when data changed.
-    # Do not workflow_dispatch this from a feature branch. No new token: the repo GITHUB_TOKEN (contents: write) is enough.
-    - cron: "*/10 * * * *"
+    # GitHub drops a */10 cron (this repo was getting 2-3 runs a day). An hourly
+    # run restarts the chain below if it ever stops. Do not dispatch this from a
+    # feature branch. No new token: GITHUB_TOKEN can workflow_dispatch.
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
+concurrency:
+  group: refresh-stoopids
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -25,3 +29,13 @@ jobs:
           git add data.js data.json roster_snapshot.json data/net.json
           if [ -f bets_shared_backup.json ]; then git add bets_shared_backup.json; fi
           git diff --cached --quiet || (git commit -m "refresh" && git pull --rebase -X theirs origin main && git push)
+      - name: queue the next refresh
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sleep 600
+          waiting=$(gh run list --workflow refresh.yml --limit 30 --json status --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
+          if [ "$waiting" != "0" ]; then echo "a refresh is already waiting ($waiting)"; exit 0; fi
+          gh workflow run refresh.yml --ref main
