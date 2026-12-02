@@ -1,6 +1,11 @@
 # GitHub Pages + scheduled refresh (data) + backup snapshot of the shared side-bets ledger.
 name: refresh-stoopids
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh.yml'
+      - refresh.py
   schedule:
     # GitHub drops a */10 cron (this repo was getting 2-3 runs a day). An hourly
     # run restarts the chain below if it ever stops. Do not dispatch this from a
