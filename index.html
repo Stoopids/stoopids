@@ -4079,17 +4079,15 @@ function nflParse(j){return ((j&&j.events)||[]).map(ev=>{const c=(ev.competition
   const line=(odds.details||odds.overUnder!=null||aml!=null||hml!=null)?{fav:fav?fav.id:null,fav_name:fav?fav.short:'',dog:dog?dog.id:null,sp:sp>0?sp:null,ou:odds.overUnder!=null&&isFinite(+odds.overUnder)?+odds.overUnder:null,p:(odds.provider&&(odds.provider.displayName||odds.provider.name))||'',aml,hml,type:status==='final'?'close':'open'}:null;
   let day='';try{day=S25.etDay(ev.date)}catch(e){}
   return {id:String(ev.id),start:ev.date||'',day,status,away,home,line,neutral:!!c.neutralSite,kind:'nfl',_lv:status==='live'?{detail:ty.shortDetail||'Live'}:null}}).filter(Boolean)}
-function nflLoad(force){if(NFL.busy)return;if(!force&&NFL.st==='ok'&&Date.now()-NFL.at<60000)return;NFL.busy=1;if(NFL.st!=='ok')NFL.st='load';
+function nflRead(j){const out=[];((j&&j.events)||[]).forEach(ev=>{try{const g=nflParse({events:[ev]});if(g&&g[0])out.push(g[0])}catch(e){}});return out}
+function nflMerge(lists){const seen={},all=[];(lists||[]).forEach(list=>{(list||[]).forEach(g=>{if(g&&g.id&&!seen[g.id]){seen[g.id]=1;all.push(g)}})});return all}
+function nflRemember(list){try{sessionStorage.setItem('stoopids_nfl_games',JSON.stringify({at:Date.now(),list}))}catch(e){}}
+function nflKeep(){if(NFL.list&&NFL.list.length){NFL.st='ok';return true}try{const x=JSON.parse(sessionStorage.getItem('stoopids_nfl_games')||'null');if(x&&Array.isArray(x.list)&&x.list.length){NFL.list=x.list;NFL.at=x.at||0;NFL.st='ok';return true}}catch(e){}return false}
+function nflLoad(force){if(NFL.busy)return;if(!force&&NFL.st==='ok'&&Date.now()-NFL.at<60000)return;NFL.busy=1;nflKeep();if(NFL.st!=='ok')NFL.st='load';
   const base=S25.ESPN+'football/nfl/scoreboard',grab=u=>fetch(u,{credentials:'omit',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-  const once=u=>grab(u).catch(()=>grab(u));
-  once(base).then(j=>{const year=(j.season&&j.season.year)||'',type=+(j.season&&j.season.type)||2,week=+(j.week&&j.week.number)||1,urls=[],first=(j.events||[]).slice();
-    const add=(st,w)=>urls.push(base+'?seasontype='+st+'&week='+w+(year?'&dates='+year:''));
-    if(type===3){for(let w=week;w<=5;w++)add(3,w)}else if(type<=3){for(let w=week;w<=18;w++)add(2,w);for(let w=1;w<=5;w++)add(3,w)}
-    return Promise.all(urls.map(u=>grab(u).catch(()=>null))).then(rest=>({first,rest}))}).then(pack=>{const seen={},events=[];
-    const take=list=>{(list||[]).forEach(ev=>{if(ev&&ev.id&&!seen[ev.id]){seen[ev.id]=1;events.push(ev)}})};
-    take(pack.first);(pack.rest||[]).forEach(x=>take(x&&x.events));
-    const list=[];events.forEach(ev=>{try{const g=nflParse({events:[ev]});if(g.length)list.push(g[0])}catch(e){}});
-    if(!list.length)throw 0;NFL.list=list;NFL.st='ok';NFL.at=Date.now()}).catch(()=>{if(NFL.st!=='ok')NFL.st='err'}).then(()=>{NFL.busy=0;if(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'&&typeof render==='function')render()})}
+  grab(base).then(j=>{const first=nflRead(j);let urls=[];
+    try{const year=(j.season&&j.season.year)||'',type=+(j.season&&j.season.type)||2,week=+(j.week&&j.week.number)||1;const add=(st,w)=>urls.push(base+'?seasontype='+st+'&week='+w+(year?'&dates='+year:''));if(type===3){for(let w=week;w<=5;w++)add(3,w)}else if(type<=3){for(let w=week;w<=18;w++)add(2,w);for(let w=1;w<=5;w++)add(3,w)}}catch(e){urls=[]}
+    return Promise.all(urls.map(u=>grab(u).catch(()=>null))).then(rest=>nflMerge([first].concat((rest||[]).map(nflRead)))).catch(()=>first)}).then(list=>{if(!list||!list.length)throw 0;NFL.list=list;NFL.st='ok';NFL.at=Date.now();nflRemember(list)}).catch(()=>{if(!nflKeep())NFL.st='err'}).then(()=>{NFL.busy=0;if(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'&&typeof render==='function')render()})}
 function nflChip(s){const bg='#'+(s.color||'3a4256'),fg=textOn(bg),ini=esc(initials(s.short||s.name)),logo=s.logo?`<img src="${esc(s.logo)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=nologo>${ini}</span>'">`:`<span class="nologo" aria-hidden="true">${ini}</span>`;
   const url='https://www.espn.com/nfl/team/_/id/'+encodeURIComponent(s.id),rec=s.rec?`<span class="grec">${esc(s.rec)}</span>`:'';
   return `<a class="chip big" href="${url}" target="_blank" rel="noopener" title="${esc(s.name)}" onclick="event.stopPropagation()" style="background:${bg};color:${fg}">${logo}<span class="cn one">${esc(s.short)}</span>${rec}</a>`}
@@ -4121,8 +4119,8 @@ function nflFill(g,k,i){if(!(typeof RQ!=='undefined'&&RQ)||!RQ.S)return;nflAttac
   nflSport(RQ.S.f)}
 function nflPick(id,k,i){const g=(NFL.list||[]).find(x=>String(x.id)===String(id));if(!g||!qbOk(g))return;if(!(typeof RQ!=='undefined'&&RQ)){qbMsg='Request a bet is unavailable right now.';render();return}
   nflFill(g,k,i);qbG=null;qbMsg='';tab='bets27';OB_VIEW='request';render();betsLand()}
-function vNfl(){nflCss();if(!NFL.st){NFL.st='load';nflLoad();return '<div class="card">'+(typeof ballLoader==='function'?ballLoader():'Loading NFL games…')+'</div>'}
-  if(NFL.st==='load')return '<div class="card">'+(typeof ballLoader==='function'?ballLoader():'Loading NFL games…')+'</div>';
+function vNfl(){nflCss();if(!NFL.st){nflKeep();NFL.st=NFL.st||'load';nflLoad();if(!(NFL.list&&NFL.list.length))return '<div class="card">'+(typeof ballLoader==='function'?ballLoader():'Loading NFL games…')+'</div>'}
+  if(NFL.st==='load'&&!(NFL.list&&NFL.list.length))return '<div class="card">'+(typeof ballLoader==='function'?ballLoader():'Loading NFL games…')+'</div>';
   if(NFL.st==='err')return '<div class="card">Couldn’t load NFL games. <button type="button" class="btn sec" onclick="nflLoad(true)">Try again</button></div>';
   const ups=NFL.list.filter(g=>g.status!=='final'),fin=NFL.list.filter(g=>g.status==='final');
   let list=(NFL.mode==='scores'?fin.slice().reverse():ups.slice());
