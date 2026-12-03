@@ -1,0 +1,36 @@
+# Four times a day (02:17, 08:17, 14:17, 20:17 UTC), plus a manual run.
+# A push of this file only queues one workflow_dispatch, so the checks run once.
+# Built-in GITHUB_TOKEN only. No new secrets.
+name: health
+on:
+  schedule:
+    - cron: "17 2,8,14,20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/health.yml
+      - .github/healthcheck.py
+permissions:
+  contents: read
+  actions: write
+  issues: write
+jobs:
+  kick:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start one health run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run health.yml --ref main
+  health:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live site, data, feeds, and the refresh job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/healthcheck.py
