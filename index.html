@@ -1559,15 +1559,23 @@ function lvDelay(now){
   const base=lvActive(now)?(LV.events>100?LVC.fastBigMs:LVC.fastMs):LVC.slowMs,back=Math.min(LVC.backMax,base*Math.pow(2,Math.min(LV.fails,6)));
   return Math.round(back*(0.9+Math.random()*0.2));
 }
+/* One scoreboard request at a time. NFL used to fire the current week and every later week together, with no timeout, and cache:'no-store' (some browsers then send Cache-Control and preflight; ESPN answers OPTIONS 403 with no ACAO, so the page sees a network failure). That queue is what also knocks out the college scoreboard on the same host. Calls for the scoreboard on screen go ahead of the week backfill. */
+const ESPNQ={n:0,hi:[],lo:[]};
+function espnFree(){ESPNQ.n--;const f=ESPNQ.hi.shift()||ESPNQ.lo.shift();if(f)f()}
+function espnGet(url,ms,pri){
+  const go=()=>{ESPNQ.n++;
+    const ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),ms||12000):null;
+    return fetch(url,{credentials:'omit',signal:ctl?ctl.signal:undefined}).then(r=>{if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}return r.json()}).finally(()=>{if(tm)clearTimeout(tm);espnFree()});
+  };
+  if(ESPNQ.n<1)return go();
+  return new Promise(res=>(pri?ESPNQ.hi:ESPNQ.lo).push(res)).then(go);
+}
+function lvRemember(events){try{if(events&&events.length)sessionStorage.setItem('stoopids_espn_mcbb',JSON.stringify({at:Date.now(),events}))}catch(e){}}
+function lvRestore(){try{const x=JSON.parse(sessionStorage.getItem('stoopids_espn_mcbb')||'null');if(!x||!Array.isArray(x.events)||!x.events.length)return false;const r=lvRun(x.events);LV.events=r.events;LV.matched=r.matched;if(!LV.lastOk)LV.lastOk=x.at||0;return true}catch(e){return false}}
 async function lvFetchDay(day){
-  const ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),LVC.timeoutMs):null;
-  try{
-    const r=await fetch(LVC.url+'?dates='+day.replace(/-/g,'')+'&groups=50&limit=500',{credentials:'omit',signal:ctl?ctl.signal:undefined});   // plain GET with no extra request header, so the browser sends no CORS preflight
-    if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}
-    const j=await r.json();
-    if(!j||!Array.isArray(j.events))throw new Error('bad payload');
-    return j.events;
-  }finally{if(tm)clearTimeout(tm)}
+  const j=await espnGet(LVC.url+'?dates='+day.replace(/-/g,'')+'&groups=50&limit=500',LVC.timeoutMs,true);   // plain GET, no extra header, so the browser sends no CORS preflight
+  if(!j||!Array.isArray(j.events))throw new Error('bad payload');
+  return j.events;
 }
 async function lvCheck(manual){
   if(!LV.on||!D||LV.busy)return 'busy';
@@ -1579,10 +1587,10 @@ async function lvCheck(manual){
     LV.days=lvDays(now);
     for(const day of LV.days)events=events.concat(await lvFetchDay(day));   // sequential, never parallel
     ok=true;
-  }catch(e){LV.err=(e&&e.status===429)?'rate':'net';LV.fails+=(e&&e.status===429)?2:1}
+  }catch(e){LV.err=(e&&e.status===429)?'rate':'net';LV.fails+=(e&&e.status===429)?2:1;if(lvRestore())LV.err=null}
   if(ok){
     LV.fails=0;LV.err=null;LV.paused=false;LV.lastOk=Date.now();
-    try{const r=lvRun(events);LV.events=r.events;LV.matched=r.matched;LV.changed=r.changed;if(r.changed)lvRerender()}catch(_){}
+    try{const r=lvRun(events);LV.events=r.events;LV.matched=r.matched;LV.changed=r.changed;lvRemember(events);if(r.changed)lvRerender()}catch(_){}
   }
   LV.busy=false;lvSchedule();lvUI();
   try{freshTick()}catch(_){}   // MERGE FIX: the 'Standings updated' lead-in switches right after the first live check, even if no re-render happens (e.g. Standings tab)
@@ -1609,6 +1617,7 @@ function lvInit(){
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){clearTimeout(LV.timer);LV.timer=null;return}
     LV.fails=0;LV.paused=false;lvCheck(false).catch(()=>{});});   // back on screen: one immediate (debounced) check
+  if(lvRestore())lvRerender();
   if(!document.hidden)lvCheck(false).catch(()=>{});
   lvUI();
 }
@@ -4083,11 +4092,13 @@ function nflRead(j){const out=[];((j&&j.events)||[]).forEach(ev=>{try{const g=nf
 function nflMerge(lists){const seen={},all=[];(lists||[]).forEach(list=>{(list||[]).forEach(g=>{if(g&&g.id&&!seen[g.id]){seen[g.id]=1;all.push(g)}})});return all}
 function nflRemember(list){try{sessionStorage.setItem('stoopids_nfl_games',JSON.stringify({at:Date.now(),list}))}catch(e){}}
 function nflKeep(){if(NFL.list&&NFL.list.length){NFL.st='ok';return true}try{const x=JSON.parse(sessionStorage.getItem('stoopids_nfl_games')||'null');if(x&&Array.isArray(x.list)&&x.list.length){NFL.list=x.list;NFL.at=x.at||0;NFL.st='ok';return true}}catch(e){}return false}
+function nflPaint(){if(typeof render!=='function')return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if((typeof gMode!=='undefined'&&gMode==='nfl'&&typeof tab!=='undefined'&&tab==='games')||(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'))render()}
 function nflLoad(force){if(NFL.busy)return;if(!force&&NFL.st==='ok'&&Date.now()-NFL.at<60000)return;NFL.busy=1;nflKeep();if(NFL.st!=='ok')NFL.st='load';
-  const base=S25.ESPN+'football/nfl/scoreboard',grab=u=>fetch(u,{credentials:'omit',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-  grab(base).then(j=>{const first=nflRead(j);let urls=[];
-    try{const year=(j.season&&j.season.year)||'',type=+(j.season&&j.season.type)||2,week=+(j.week&&j.week.number)||1;const add=(st,w)=>urls.push(base+'?seasontype='+st+'&week='+w+(year?'&dates='+year:''));if(type===3){for(let w=week;w<=5;w++)add(3,w)}else if(type<=3){for(let w=week;w<=18;w++)add(2,w);for(let w=1;w<=5;w++)add(3,w)}}catch(e){urls=[]}
-    return Promise.all(urls.map(u=>grab(u).catch(()=>null))).then(rest=>nflMerge([first].concat((rest||[]).map(nflRead)))).catch(()=>first)}).then(list=>{if(!list||!list.length)throw 0;NFL.list=list;NFL.st='ok';NFL.at=Date.now();nflRemember(list)}).catch(()=>{if(!nflKeep())NFL.st='err'}).then(()=>{NFL.busy=0;if(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'&&typeof render==='function')render()})}
+  const base=S25.ESPN+'football/nfl/scoreboard';
+  const take=list=>{if(!list||!list.length)return false;NFL.list=nflMerge([NFL.list,list]);NFL.st='ok';NFL.at=Date.now();nflRemember(NFL.list);nflPaint();return true};
+  espnGet(base,12000,true).then(j=>{const first=nflRead(j);if(!take(first)&&!nflKeep()){NFL.st='err';nflPaint()}
+    let urls=[];try{const year=(j.season&&j.season.year)||'',type=+(j.season&&j.season.type)||2,week=+(j.week&&j.week.number)||1;const add=(st,w)=>urls.push(base+'?seasontype='+st+'&week='+w+(year?'&dates='+year:''));if(type===3){for(let w=week;w<=5;w++)add(3,w)}else if(type<=3){for(let w=week;w<=18;w++)add(2,w);for(let w=1;w<=5;w++)add(3,w)}}catch(e){urls=[]}
+    return urls.reduce((p,u)=>p.then(()=>espnGet(u,12000,false).then(w=>{take(nflRead(w))}).catch(()=>{})),Promise.resolve())}).catch(()=>{if(!nflKeep())NFL.st='err'}).then(()=>{NFL.busy=0;nflPaint()})}
 function nflChip(s){const bg='#'+(s.color||'3a4256'),fg=textOn(bg),ini=esc(initials(s.short||s.name)),logo=s.logo?`<img src="${esc(s.logo)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=nologo>${ini}</span>'">`:`<span class="nologo" aria-hidden="true">${ini}</span>`;
   const url='https://www.espn.com/nfl/team/_/id/'+encodeURIComponent(s.id),rec=s.rec?`<span class="grec">${esc(s.rec)}</span>`:'';
   return `<a class="chip big" href="${url}" target="_blank" rel="noopener" title="${esc(s.name)}" onclick="event.stopPropagation()" style="background:${bg};color:${fg}">${logo}<span class="cn one">${esc(s.short)}</span>${rec}</a>`}
@@ -4485,8 +4496,8 @@ function s25Game(b){const r=s25BetRd(b);if(!r||r.k==='manual'||b.status!=='open'
   const g=S25.match(c.sb,r);if(!g){const loc=s25FromGames(r);if(loc)return loc;return {wait:'nogame'}}
   if(!g.final){s25Fetch(r);return {wait:'live',g}}return {g,p:S25.proposal(r,g)}}
 function s25Fetch(r){const k=s25Key(r),c=S25P.games[k];const hold=c&&c.st==='err'?15000:S25P.refetchMs;if(c&&(c.st==='loading'||Date.now()-c.at<hold))return;
-  S25P.games[k]={st:'loading',at:Date.now(),sb:c&&c.sb};let ac=null;try{ac=new AbortController();setTimeout(()=>ac.abort(),S25P.timeoutMs)}catch(e){}
-  fetch(S25.scoreboardUrl(r.sp,r.d),ac?{credentials:'omit',cache:'no-store',signal:ac.signal}:{credentials:'omit',cache:'no-store'}).then(x=>{if(!x.ok)throw 0;return x.json()}).then(sb=>{S25P.games[k]={st:'ok',at:Date.now(),sb}},()=>{S25P.games[k]={st:'err',at:Date.now()}})
+  S25P.games[k]={st:'loading',at:Date.now(),sb:c&&c.sb};
+  espnGet(S25.scoreboardUrl(r.sp,r.d),S25P.timeoutMs,true).then(sb=>{S25P.games[k]={st:'ok',at:Date.now(),sb}},()=>{S25P.games[k]={st:'err',at:Date.now(),sb:c&&c.sb}})
     .then(()=>{const ae=document.activeElement;if(tab==='bets27'&&!(ae&&ae.closest&&ae.closest('#main')&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}).catch(()=>{})}
 function s25ResWho(b,r){const OP=b27Opps(b);return r==='backer'?b.backer+' won':r==='other'?(OP.length>1?'Managers won':b.other+' won'):'💦'}
 function s25SuggestName(b,r){const OP=b27Opps(b);return r==='backer'?PN(b.backer):r==='other'?(OP.length>1?'Managers':PN(b.other)):'Wash'}
@@ -4556,7 +4567,7 @@ function s25PlacedFx(id){if(!id)return;setTimeout(()=>{const el=document.querySe
 /*<S25C-UPSET>*/
 /* upset tagline: every 4th 2-day slot, when ESPN shows a recent upset (read-only GET, cached ~1 h in sessionStorage); any failure = normal list */
 let S25_UPSET=null;
-function s25UpsetLoad(){let ss=null;try{ss=window.sessionStorage}catch(e){}return S25.loadUpset({fetch:window.fetch&&window.fetch.bind(window),cache:ss}).then(u=>{const was=stoopidTagline(new Date());S25_UPSET=u||null;const t=document.getElementById('tag');if(t&&t.textContent===was)t.textContent=stoopidTagline(new Date());return S25_UPSET}).catch(()=>null)}
+function s25UpsetLoad(){let ss=null;try{ss=window.sessionStorage}catch(e){}const fetch=u=>espnGet(u,12000,false).then(j=>({ok:true,json:()=>Promise.resolve(j)})).catch(()=>({ok:false}));return S25.loadUpset({fetch:fetch,cache:ss}).then(u=>{const was=stoopidTagline(new Date());S25_UPSET=u||null;const t=document.getElementById('tag');if(t&&t.textContent===was)t.textContent=stoopidTagline(new Date());return S25_UPSET}).catch(()=>null)}
 let S25_UPSET_STARTED=false;   // fetched once per load, only when the header actually shows the rotating tagline
 /*</S25C-UPSET>*/
 
