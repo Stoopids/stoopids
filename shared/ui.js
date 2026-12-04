@@ -176,6 +176,7 @@ U.halfLs=hsLs;U.halfScores=function(g,s,first,BOX){var tot=s.score!=null?esc(Str
     function armHold(id,act,terms){if(S.busy)return false;dropArm();if(armed(id,act,terms)){S.arm=null;clearTimeout(S.armT);return true}S.arm={id:id,act:act,terms:terms,at:Date.now()};clearTimeout(S.armT);S.armT=setTimeout(function(){if(S.arm&&Date.now()-S.arm.at>=ARM_MS){S.arm=null;A.render()}},ARM_MS+40);A.render();return false}
     function armLab(act,n){return 'Tap again to '+act+(n!=null&&n!==''?' #'+n:'')}
     function slots(r){return Math.min(r.to.length,+r.slots||r.to.length)}
+    function spotNote(r,kind){if(!r||kind==='bet'||kind==='acc'||kind==='settle'||kind==='settled'||(r.status&&r.status!=='open'))return '';var max=slots(r);if(!(max>0))return '';var got=tk(r).length,word=max===1?'1 Stoop':max+' Stoops';return ' ('+(got>0&&got<max?got+' of '+word:word)+')'}
     function live(r,now){return r.status==='open'&&tk(r).length<slots(r)&&now<r.exp&&!started(r,now)}
     function left(ms){var m=Math.max(1,Math.round(ms/60000)),d=Math.round(m/1440);return m<60?m+'m':m<48*60?Math.round(m/60)+'h':d<60?d+' days':d<330?Math.round(d/30)+' months':Math.round(d/365)<=1?'1 year':Math.round(d/365)+' years'}
     var YEAR=366*86400000;
@@ -221,7 +222,7 @@ U.halfLs=hsLs;U.halfScores=function(g,s,first,BOX){var tot=s.score!=null?esc(Str
     function rqHead(r){var left=shortWho(r.by),to=(r.to||[]).filter(function(id){return id&&id!==r.by}),others=A.others?A.others():[],right;
       if(!to.length||(others.length&&to.length>=others.length))right='Anyone';
       else right=to.map(shortWho).filter(Boolean).join(', ')||'Anyone';
-      return left?left+' v '+right:right}
+      var head=left?left+' v '+right:right,note=spotNote(r);return note?head+note:head}
     function card(r,now){var me=A.me(),inv=r.to.indexOf(me)>=0,dec=(r.dec||[]).indexOf(me)>=0;
       var nt=tk(r).length,mine=tk(r).indexOf(me)>=0;
       /* Still an invitation while it is open, even after one spot is taken. Settlement is the bet's label. */
@@ -417,8 +418,8 @@ function oddsTxt(o){o=o||[1,1];return +o[0]===+o[1]?'even':o[0]+'-'+o[1]}
       else{var got=betFace(r),face=got.face||String(r.txt||r.lab||'').replace(/\s+/g,' ').trim();if(face)lines.push(face)}
       var day=lineDayLbl(r);if(day)lines.push(day);return lines.filter(Boolean).join('\n')}
     function copyText(r,kind,acc){if(!r)return '';if(kind==='settle')return settleWaitText(r);if(kind==='settled')return settledCopy(r);if(kind==='acc')return acceptedCopy(r,acc);var burst=kind==='bet',mark=burst?'\uD83D\uDCA5':'\uD83D\uDCA3';
-      if(r.rd&&r.rd.ml&&r.rd.t&&r.rd.o){var mo=r.odds||[1,1],md=+mo[0]===+mo[1]?'':' \u00b7 '+mo[0]+'\u2013'+mo[1],mlL=nmOf(r.by),mlR=copyWho(r,kind,acc),mlBomb=mark+' $'+r.amt+' '+mlL+' v '+mlR+md+' '+mark+(burst?betNo(r):''),favPick=r.rd.fav===r.rd.t,cash=SHARED_UI.mlCash(r.amt,mo[0],favPick),mlPay='ML \u00b7 '+mlL+' wins '+rqMoney(cash.win)+' \u00b7 '+mlR+' wins '+rqMoney(cash.risk),mlDay=lineDayLbl(r),mlExp=expLbl(r),mlWhen=burst?mlDay:[mlDay,mlExp?'Exp: '+mlExp:''].filter(Boolean).join(' \u00b7 '),mlLines=[mlBomb,r.rd.t+' v '+r.rd.o,mlPay];if(mlWhen)mlLines.push(mlWhen);if(kind==='acc')mlLines.push('Accepted');else if(kind==='del')mlLines.push('Deleted');else if(kind==='close')mlLines.push('Closed \u00b7 '+tk(r).length+' stoops in');return mlLines.join('\n')}
-      var o=r.odds||[1,1],od=+o[0]===+o[1]?'':' \u00b7 '+o[0]+'-'+o[1],left=nmOf(r.by),right=copyWho(r,kind,acc),bomb=mark+' $'+r.amt+' '+left+' v '+right+od+' '+mark+(burst?betNo(r):''),exp=expLbl(r),day=lineDayLbl(r),last=burst?(day||''):[day,exp?'Exp: '+exp:''].filter(Boolean).join(' \u00b7 '),lines=[bomb];
+      if(r.rd&&r.rd.ml&&r.rd.t&&r.rd.o){var mo=r.odds||[1,1],md=+mo[0]===+mo[1]?'':' \u00b7 '+mo[0]+'\u2013'+mo[1],mlL=nmOf(r.by),mlR=copyWho(r,kind,acc),mlBomb=mark+' $'+r.amt+' '+mlL+' v '+mlR+spotNote(r,kind)+md+' '+mark+(burst?betNo(r):''),favPick=r.rd.fav===r.rd.t,cash=SHARED_UI.mlCash(r.amt,mo[0],favPick),mlPay='ML \u00b7 '+mlL+' wins '+rqMoney(cash.win)+' \u00b7 '+mlR+' wins '+rqMoney(cash.risk),mlDay=lineDayLbl(r),mlExp=expLbl(r),mlWhen=burst?mlDay:[mlDay,mlExp?'Exp: '+mlExp:''].filter(Boolean).join(' \u00b7 '),mlLines=[mlBomb,r.rd.t+' v '+r.rd.o,mlPay];if(mlWhen)mlLines.push(mlWhen);if(kind==='acc')mlLines.push('Accepted');else if(kind==='del')mlLines.push('Deleted');else if(kind==='close')mlLines.push('Closed \u00b7 '+tk(r).length+' stoops in');return mlLines.join('\n')}
+      var o=r.odds||[1,1],od=+o[0]===+o[1]?'':' \u00b7 '+o[0]+'-'+o[1],left=nmOf(r.by),right=copyWho(r,kind,acc)+spotNote(r,kind),bomb=mark+' $'+r.amt+' '+left+' v '+right+od+' '+mark+(burst?betNo(r):''),exp=expLbl(r),day=lineDayLbl(r),last=burst?(day||''):[day,exp?'Exp: '+exp:''].filter(Boolean).join(' \u00b7 '),lines=[bomb];
       if(r.legs&&r.legs.length>=2){var legs=r.legs.map(legLine).filter(Boolean);if(!legs.length)return '';lines.push('Parlay \u00b7 '+r.legs.length+' legs');legs.forEach(function(x){lines.push(x)})}
       else{var got=betFace(r),face=got.face;if(!day&&got.extra){day=got.extra;last=burst?(day||''):[day,exp?'Exp: '+exp:''].filter(Boolean).join(' \u00b7 ')}if(!face&&r.free){face=String(r.txt||r.lab||'').replace(/\s+/g,' ').trim();if(!day&&r.exp){day=freeDay(r.exp);last=burst?(day||''):[day,exp?'Exp: '+exp:''].filter(Boolean).join(' \u00b7 ')}}if(burst&&!day&&face){day=teamDay(face);last=day||''}if(!face)return '';lines.push(face)}
       if(last)lines.push(last);
