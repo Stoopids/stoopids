@@ -983,7 +983,7 @@ main,#main{padding-top:6px!important}
   </div>
 </section><!--</CHAT>-->
 <footer id="foot"></footer>
-<script src="shared/ui.js?v=1.86.28"></script>
+<script src="shared/ui.js?v=1.86.29"></script>
 <script src="archive.js?v=1"></script>
 <script src="league.config.js?v=1"></script>
 <script>
@@ -4094,7 +4094,7 @@ function nflRead(j){const out=[];((j&&j.events)||[]).forEach(ev=>{try{const g=nf
 function nflMerge(lists){const seen={},all=[];(lists||[]).forEach(list=>{(list||[]).forEach(g=>{if(g&&g.id&&!seen[g.id]){seen[g.id]=1;all.push(g)}})});return all}
 function nflRemember(list){try{sessionStorage.setItem('stoopids_nfl_games',JSON.stringify({at:Date.now(),list}))}catch(e){}}
 function nflKeep(){if(NFL.list&&NFL.list.length){NFL.st='ok';return true}try{const x=JSON.parse(sessionStorage.getItem('stoopids_nfl_games')||'null');if(x&&Array.isArray(x.list)&&x.list.length){NFL.list=x.list;NFL.at=x.at||0;NFL.st='ok';return true}}catch(e){}return false}
-function nflPaint(){if(typeof render!=='function')return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if((typeof gMode!=='undefined'&&gMode==='nfl'&&typeof tab!=='undefined'&&tab==='games')||(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'))render()}
+function nflPaint(){if(typeof render!=='function')return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;const rq=typeof RQ!=='undefined'&&RQ&&RQ.S&&RQ.S.f&&(RQ.S.f.tool==='parlay'||RQ.S.f.parlay),wiu=typeof U!=='undefined'&&U&&U.parlay;if(rq||wiu||(typeof gMode!=='undefined'&&gMode==='nfl'&&typeof tab!=='undefined'&&tab==='games')||(typeof OB_VIEW!=='undefined'&&OB_VIEW==='nfl'))render()}
 function nflLoad(force){if(NFL.busy)return;if(!force&&NFL.st==='ok'&&Date.now()-NFL.at<60000)return;NFL.busy=1;nflKeep();if(NFL.st!=='ok')NFL.st='load';
   const base=S25.ESPN+'football/nfl/scoreboard';
   const take=list=>{if(!list||!list.length)return false;NFL.list=nflMerge([NFL.list,list]);NFL.st='ok';NFL.at=Date.now();nflRemember(NFL.list);nflPaint();return true};
