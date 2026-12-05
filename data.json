@@ -266,7 +266,7 @@
   "ranks_fetch": {
    "provider": "draft-room ranks.py",
    "stoopid_source": "current",
-   "kenpom_snapshot": "2026-11-02",
+   "kenpom_snapshot": "2026-12-05",
    "called": false,
    "reason": "already fetched today (ET)",
    "state": {
@@ -113549,56 +113549,56 @@
    "104": {
     "ap": null,
     "net": 266,
-    "kenpom": 236,
+    "kenpom": 235,
     "stoopid": null,
     "stoopid_current": null
    },
    "107": {
     "ap": null,
     "net": 331,
-    "kenpom": 363,
+    "kenpom": 360,
     "stoopid": null,
     "stoopid_current": null
    },
    "108": {
     "ap": null,
     "net": 154,
-    "kenpom": 232,
+    "kenpom": 237,
     "stoopid": null,
     "stoopid_current": null
    },
    "111": {
     "ap": null,
     "net": 287,
-    "kenpom": 227,
+    "kenpom": 234,
     "stoopid": null,
     "stoopid_current": null
    },
    "112358": {
     "ap": null,
     "net": 198,
-    "kenpom": 287,
+    "kenpom": 307,
     "stoopid": 83,
     "stoopid_current": 83
    },
    "113": {
     "ap": null,
     "net": 202,
-    "kenpom": 156,
+    "kenpom": 160,
     "stoopid": null,
     "stoopid_current": null
    },
    "116": {
     "ap": null,
     "net": 277,
-    "kenpom": 339,
+    "kenpom": 346,
     "stoopid": null,
     "stoopid_current": null
    },
    "119": {
     "ap": null,
     "net": 160,
-    "kenpom": 155,
+    "kenpom": 158,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -113612,21 +113612,21 @@
    "120": {
     "ap": null,
     "net": 131,
-    "kenpom": 87,
+    "kenpom": 86,
     "stoopid": null,
     "stoopid_current": null
    },
    "127": {
     "ap": 8,
     "net": 11,
-    "kenpom": 11,
+    "kenpom": 13,
     "stoopid": 11,
     "stoopid_current": 11
    },
    "13": {
     "ap": null,
     "net": 227,
-    "kenpom": 191,
+    "kenpom": 193,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -113640,14 +113640,14 @@
    "135": {
     "ap": null,
     "net": 82,
-    "kenpom": 34,
+    "kenpom": 36,
     "stoopid": null,
     "stoopid_current": null
    },
    "139": {
     "ap": null,
     "net": 29,
-    "kenpom": 67,
+    "kenpom": 65,
     "stoopid": 31,
     "stoopid_current": 31
    },
@@ -113661,7 +113661,7 @@
    "142": {
     "ap": null,
     "net": 59,
-    "kenpom": 44,
+    "kenpom": 42,
     "stoopid": 46,
     "stoopid_current": 46
    },
@@ -113682,7 +113682,7 @@
    "149": {
     "ap": null,
     "net": 196,
-    "kenpom": 229,
+    "kenpom": 227,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -113696,77 +113696,77 @@
    "151": {
     "ap": null,
     "net": 262,
-    "kenpom": 230,
+    "kenpom": 220,
     "stoopid": null,
     "stoopid_current": null
    },
    "152": {
     "ap": null,
     "net": 36,
-    "kenpom": 58,
+    "kenpom": 57,
     "stoopid": 40,
     "stoopid_current": 40
    },
    "153": {
     "ap": null,
     "net": 26,
-    "kenpom": 56,
+    "kenpom": 54,
     "stoopid": 58,
     "stoopid_current": 58
    },
    "154": {
     "ap": null,
     "net": 69,
-    "kenpom": 77,
+    "kenpom": 75,
     "stoopid": null,
     "stoopid_current": null
    },
    "155": {
     "ap": null,
     "net": 271,
-    "kenpom": 293,
+    "kenpom": 288,
     "stoopid": null,
     "stoopid_current": null
    },
    "156": {
     "ap": null,
     "net": 83,
-    "kenpom": 39,
+    "kenpom": 43,
     "stoopid": 73,
     "stoopid_current": 73
    },
    "158": {
     "ap": 18,
     "net": 12,
-    "kenpom": 18,
+    "kenpom": 15,
     "stoopid": 16,
     "stoopid_current": 16
    },
    "159": {
     "ap": null,
     "net": 267,
-    "kenpom": 314,
+    "kenpom": 315,
     "stoopid": null,
     "stoopid_current": null
    },
    "16": {
     "ap": null,
     "net": 270,
-    "kenpom": 234,
+    "kenpom": 239,
     "stoopid": null,
     "stoopid_current": null
    },
    "160": {
     "ap": null,
     "net": 348,
-    "kenpom": 305,
+    "kenpom": 301,
     "stoopid": null,
     "stoopid_current": null
    },
    "161": {
     "ap": null,
     "net": 333,
-    "kenpom": 301,
+    "kenpom": 292,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -113787,84 +113787,84 @@
    "166": {
     "ap": null,
     "net": 187,
-    "kenpom": 181,
+    "kenpom": 178,
     "stoopid": null,
     "stoopid_current": null
    },
    "167": {
     "ap": null,
     "net": 46,
-    "kenpom": 75,
+    "kenpom": 79,
     "stoopid": 34,
     "stoopid_current": 34
    },
    "171": {
     "ap": null,
     "net": 188,
-    "kenpom": 151,
+    "kenpom": 143,
     "stoopid": null,
     "stoopid_current": null
    },
    "172": {
     "ap": null,
     "net": 149,
-    "kenpom": 185,
+    "kenpom": 192,
     "stoopid": null,
     "stoopid_current": null
    },
    "179": {
     "ap": null,
     "net": 140,
-    "kenpom": 120,
+    "kenpom": 121,
     "stoopid": null,
     "stoopid_current": null
    },
    "183": {
     "ap": null,
     "net": 85,
-    "kenpom": 86,
+    "kenpom": 87,
     "stoopid": null,
     "stoopid_current": null
    },
    "189": {
     "ap": null,
     "net": 159,
-    "kenpom": 216,
+    "kenpom": 182,
     "stoopid": null,
     "stoopid_current": null
    },
    "193": {
     "ap": null,
     "net": 65,
-    "kenpom": 107,
+    "kenpom": 104,
     "stoopid": 32,
     "stoopid_current": 32
    },
    "194": {
     "ap": null,
     "net": 30,
-    "kenpom": 31,
+    "kenpom": 33,
     "stoopid": 37,
     "stoopid_current": 37
    },
    "195": {
     "ap": null,
     "net": 232,
-    "kenpom": 169,
+    "kenpom": 162,
     "stoopid": null,
     "stoopid_current": null
    },
    "197": {
     "ap": null,
     "net": 81,
-    "kenpom": 30,
+    "kenpom": 31,
     "stoopid": null,
     "stoopid_current": null
    },
    "198": {
     "ap": null,
     "net": 314,
-    "kenpom": 238,
+    "kenpom": 241,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -113885,35 +113885,35 @@
    "2005": {
     "ap": null,
     "net": 350,
-    "kenpom": 295,
+    "kenpom": 296,
     "stoopid": null,
     "stoopid_current": null
    },
    "2006": {
     "ap": null,
     "net": 58,
-    "kenpom": 114,
+    "kenpom": 112,
     "stoopid": 49,
     "stoopid_current": 49
    },
    "201": {
     "ap": null,
     "net": 47,
-    "kenpom": 88,
+    "kenpom": 93,
     "stoopid": 43,
     "stoopid_current": 43
    },
    "2010": {
     "ap": null,
     "net": 310,
-    "kenpom": 271,
+    "kenpom": 267,
     "stoopid": null,
     "stoopid_current": null
    },
    "2011": {
     "ap": null,
     "net": 323,
-    "kenpom": 291,
+    "kenpom": 290,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -113927,14 +113927,14 @@
    "202": {
     "ap": null,
     "net": 51,
-    "kenpom": 111,
+    "kenpom": 110,
     "stoopid": null,
     "stoopid_current": null
    },
    "2026": {
     "ap": null,
     "net": 191,
-    "kenpom": 158,
+    "kenpom": 155,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -113955,91 +113955,91 @@
    "2032": {
     "ap": null,
     "net": 155,
-    "kenpom": 160,
+    "kenpom": 161,
     "stoopid": null,
     "stoopid_current": null
    },
    "204": {
     "ap": null,
     "net": 172,
-    "kenpom": 80,
+    "kenpom": 82,
     "stoopid": null,
     "stoopid_current": null
    },
    "2046": {
     "ap": null,
     "net": 164,
-    "kenpom": 225,
+    "kenpom": 226,
     "stoopid": null,
     "stoopid_current": null
    },
    "2050": {
     "ap": null,
     "net": 299,
-    "kenpom": 259,
+    "kenpom": 254,
     "stoopid": null,
     "stoopid_current": null
    },
    "2057": {
     "ap": null,
     "net": 64,
-    "kenpom": 174,
+    "kenpom": 179,
     "stoopid": null,
     "stoopid_current": null
    },
    "2065": {
     "ap": null,
     "net": 260,
-    "kenpom": 195,
+    "kenpom": 198,
     "stoopid": 82,
     "stoopid_current": 82
    },
    "2066": {
     "ap": null,
     "net": 360,
-    "kenpom": 315,
+    "kenpom": 313,
     "stoopid": null,
     "stoopid_current": null
    },
    "2083": {
     "ap": null,
     "net": 334,
-    "kenpom": 342,
+    "kenpom": 328,
     "stoopid": null,
     "stoopid_current": null
    },
    "2084": {
     "ap": null,
     "net": 197,
-    "kenpom": 209,
+    "kenpom": 219,
     "stoopid": null,
     "stoopid_current": null
    },
    "2086": {
     "ap": null,
     "net": 84,
-    "kenpom": 84,
+    "kenpom": 83,
     "stoopid": null,
     "stoopid_current": null
    },
    "2097": {
     "ap": null,
     "net": 200,
-    "kenpom": 231,
+    "kenpom": 228,
     "stoopid": null,
     "stoopid_current": null
    },
    "2099": {
     "ap": null,
     "net": 344,
-    "kenpom": 355,
+    "kenpom": 361,
     "stoopid": null,
     "stoopid_current": null
    },
    "21": {
     "ap": null,
     "net": 48,
-    "kenpom": 64,
+    "kenpom": 63,
     "stoopid": 69,
     "stoopid_current": 69
    },
@@ -114060,35 +114060,35 @@
    "2116": {
     "ap": null,
     "net": 52,
-    "kenpom": 76,
+    "kenpom": 74,
     "stoopid": null,
     "stoopid_current": null
    },
    "2117": {
     "ap": null,
     "net": 281,
-    "kenpom": 228,
+    "kenpom": 225,
     "stoopid": null,
     "stoopid_current": null
    },
    "2127": {
     "ap": null,
     "net": 241,
-    "kenpom": 261,
+    "kenpom": 263,
     "stoopid": null,
     "stoopid_current": null
    },
    "213": {
     "ap": null,
     "net": 138,
-    "kenpom": 97,
+    "kenpom": 96,
     "stoopid": null,
     "stoopid_current": null
    },
    "2130": {
     "ap": null,
     "net": 343,
-    "kenpom": 319,
+    "kenpom": 299,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114102,21 +114102,21 @@
    "2142": {
     "ap": null,
     "net": 228,
-    "kenpom": 154,
+    "kenpom": 148,
     "stoopid": null,
     "stoopid_current": null
    },
    "2154": {
     "ap": null,
     "net": 363,
-    "kenpom": 350,
+    "kenpom": 351,
     "stoopid": null,
     "stoopid_current": null
    },
    "2166": {
     "ap": null,
     "net": 112,
-    "kenpom": 93,
+    "kenpom": 94,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114137,35 +114137,35 @@
    "2172": {
     "ap": null,
     "net": 245,
-    "kenpom": 208,
+    "kenpom": 213,
     "stoopid": null,
     "stoopid_current": null
    },
    "2174": {
     "ap": null,
     "net": 220,
-    "kenpom": 335,
+    "kenpom": 339,
     "stoopid": null,
     "stoopid_current": null
    },
    "218": {
     "ap": null,
     "net": 167,
-    "kenpom": 170,
+    "kenpom": 172,
     "stoopid": null,
     "stoopid_current": null
    },
    "2181": {
     "ap": null,
     "net": 201,
-    "kenpom": 172,
+    "kenpom": 159,
     "stoopid": null,
     "stoopid_current": null
    },
    "2182": {
     "ap": null,
     "net": 212,
-    "kenpom": 220,
+    "kenpom": 238,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114179,7 +114179,7 @@
    "219": {
     "ap": null,
     "net": 146,
-    "kenpom": 146,
+    "kenpom": 145,
     "stoopid": 72,
     "stoopid_current": 72
    },
@@ -114200,14 +114200,14 @@
    "2198": {
     "ap": null,
     "net": 291,
-    "kenpom": 270,
+    "kenpom": 268,
     "stoopid": null,
     "stoopid_current": null
    },
    "2199": {
     "ap": null,
     "net": 240,
-    "kenpom": 182,
+    "kenpom": 196,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114221,28 +114221,28 @@
    "2210": {
     "ap": null,
     "net": 222,
-    "kenpom": 190,
+    "kenpom": 189,
     "stoopid": null,
     "stoopid_current": null
    },
    "2217": {
     "ap": null,
     "net": 238,
-    "kenpom": 237,
+    "kenpom": 240,
     "stoopid": null,
     "stoopid_current": null
    },
    "222": {
     "ap": null,
     "net": 34,
-    "kenpom": 59,
+    "kenpom": 53,
     "stoopid": 39,
     "stoopid_current": 39
    },
    "2226": {
     "ap": null,
     "net": 123,
-    "kenpom": 128,
+    "kenpom": 129,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114256,7 +114256,7 @@
    "2230": {
     "ap": null,
     "net": 174,
-    "kenpom": 117,
+    "kenpom": 119,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114284,14 +114284,14 @@
    "2247": {
     "ap": null,
     "net": 306,
-    "kenpom": 193,
+    "kenpom": 195,
     "stoopid": null,
     "stoopid_current": null
    },
    "225": {
     "ap": null,
     "net": 297,
-    "kenpom": 297,
+    "kenpom": 282,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114305,7 +114305,7 @@
    "2253": {
     "ap": null,
     "net": 71,
-    "kenpom": 47,
+    "kenpom": 48,
     "stoopid": 12,
     "stoopid_current": 12
    },
@@ -114319,42 +114319,42 @@
    "227": {
     "ap": null,
     "net": 150,
-    "kenpom": 109,
+    "kenpom": 105,
     "stoopid": null,
     "stoopid_current": null
    },
    "2272": {
     "ap": null,
     "net": 68,
-    "kenpom": 50,
+    "kenpom": 49,
     "stoopid": 9,
     "stoopid_current": 9
    },
    "2275": {
     "ap": null,
     "net": 90,
-    "kenpom": 226,
+    "kenpom": 232,
     "stoopid": null,
     "stoopid_current": null
    },
    "2277": {
     "ap": null,
     "net": 294,
-    "kenpom": 179,
+    "kenpom": 180,
     "stoopid": null,
     "stoopid_current": null
    },
    "228": {
     "ap": null,
     "net": 35,
-    "kenpom": 101,
+    "kenpom": 100,
     "stoopid": 65,
     "stoopid_current": 65
    },
    "2287": {
     "ap": null,
     "net": 91,
-    "kenpom": 104,
+    "kenpom": 114,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114368,14 +114368,14 @@
    "2296": {
     "ap": null,
     "net": 347,
-    "kenpom": 313,
+    "kenpom": 314,
     "stoopid": null,
     "stoopid_current": null
    },
    "23": {
     "ap": null,
     "net": 243,
-    "kenpom": 132,
+    "kenpom": 133,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114389,7 +114389,7 @@
    "2306": {
     "ap": null,
     "net": 99,
-    "kenpom": 127,
+    "kenpom": 126,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114403,28 +114403,28 @@
    "231": {
     "ap": null,
     "net": 183,
-    "kenpom": 137,
+    "kenpom": 138,
     "stoopid": 47,
     "stoopid_current": 47
    },
    "232": {
     "ap": null,
     "net": 165,
-    "kenpom": 133,
+    "kenpom": 132,
     "stoopid": null,
     "stoopid_current": null
    },
    "2320": {
     "ap": null,
     "net": 249,
-    "kenpom": 157,
+    "kenpom": 154,
     "stoopid": null,
     "stoopid_current": null
    },
    "2325": {
     "ap": null,
     "net": 244,
-    "kenpom": 240,
+    "kenpom": 229,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114438,7 +114438,7 @@
    "233": {
     "ap": null,
     "net": 286,
-    "kenpom": 254,
+    "kenpom": 255,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114452,14 +114452,14 @@
    "2335": {
     "ap": null,
     "net": 102,
-    "kenpom": 138,
+    "kenpom": 140,
     "stoopid": 71,
     "stoopid_current": 71
    },
    "2344": {
     "ap": null,
     "net": 263,
-    "kenpom": 242,
+    "kenpom": 244,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114473,28 +114473,28 @@
    "2349": {
     "ap": null,
     "net": 321,
-    "kenpom": 201,
+    "kenpom": 205,
     "stoopid": null,
     "stoopid_current": null
    },
    "235": {
     "ap": null,
     "net": 128,
-    "kenpom": 54,
+    "kenpom": 59,
     "stoopid": null,
     "stoopid_current": null
    },
    "2350": {
     "ap": null,
     "net": 278,
-    "kenpom": 122,
+    "kenpom": 123,
     "stoopid": null,
     "stoopid_current": null
    },
    "2351": {
     "ap": null,
     "net": 182,
-    "kenpom": 150,
+    "kenpom": 157,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114508,42 +114508,42 @@
    "236": {
     "ap": null,
     "net": 288,
-    "kenpom": 197,
+    "kenpom": 201,
     "stoopid": null,
     "stoopid_current": null
    },
    "2363": {
     "ap": null,
     "net": 328,
-    "kenpom": 322,
+    "kenpom": 324,
     "stoopid": null,
     "stoopid_current": null
    },
    "2368": {
     "ap": null,
     "net": 181,
-    "kenpom": 307,
+    "kenpom": 321,
     "stoopid": null,
     "stoopid_current": null
    },
    "2377": {
     "ap": null,
     "net": 57,
-    "kenpom": 121,
+    "kenpom": 120,
     "stoopid": 20,
     "stoopid_current": 20
    },
    "2378": {
     "ap": null,
     "net": 199,
-    "kenpom": 316,
+    "kenpom": 317,
     "stoopid": null,
     "stoopid_current": null
    },
    "2379": {
     "ap": null,
     "net": 351,
-    "kenpom": 359,
+    "kenpom": 364,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114557,21 +114557,21 @@
    "2382": {
     "ap": null,
     "net": 184,
-    "kenpom": 202,
+    "kenpom": 208,
     "stoopid": null,
     "stoopid_current": null
    },
    "2385": {
     "ap": null,
     "net": 274,
-    "kenpom": 324,
+    "kenpom": 325,
     "stoopid": null,
     "stoopid_current": null
    },
    "239": {
     "ap": null,
     "net": 50,
-    "kenpom": 43,
+    "kenpom": 40,
     "stoopid": 75,
     "stoopid_current": 75
    },
@@ -114585,35 +114585,35 @@
    "2393": {
     "ap": null,
     "net": 162,
-    "kenpom": 188,
+    "kenpom": 184,
     "stoopid": null,
     "stoopid_current": null
    },
    "24": {
     "ap": null,
     "net": 62,
-    "kenpom": 83,
+    "kenpom": 81,
     "stoopid": null,
     "stoopid_current": null
    },
    "2400": {
     "ap": null,
     "net": 365,
-    "kenpom": 360,
+    "kenpom": 359,
     "stoopid": null,
     "stoopid_current": null
    },
    "2405": {
     "ap": null,
     "net": 168,
-    "kenpom": 224,
+    "kenpom": 233,
     "stoopid": null,
     "stoopid_current": null
    },
    "2413": {
     "ap": null,
     "net": 265,
-    "kenpom": 330,
+    "kenpom": 326,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114627,63 +114627,63 @@
    "242": {
     "ap": null,
     "net": 242,
-    "kenpom": 171,
+    "kenpom": 156,
     "stoopid": null,
     "stoopid_current": null
    },
    "2426": {
     "ap": null,
     "net": 141,
-    "kenpom": 338,
+    "kenpom": 336,
     "stoopid": null,
     "stoopid_current": null
    },
    "2427": {
     "ap": null,
     "net": 235,
-    "kenpom": 275,
+    "kenpom": 273,
     "stoopid": null,
     "stoopid_current": null
    },
    "2428": {
     "ap": null,
     "net": 341,
-    "kenpom": 351,
+    "kenpom": 353,
     "stoopid": null,
     "stoopid_current": null
    },
    "2429": {
     "ap": null,
     "net": 171,
-    "kenpom": 105,
+    "kenpom": 103,
     "stoopid": null,
     "stoopid_current": null
    },
    "2430": {
     "ap": null,
     "net": 293,
-    "kenpom": 285,
+    "kenpom": 281,
     "stoopid": null,
     "stoopid_current": null
    },
    "2433": {
     "ap": null,
     "net": 355,
-    "kenpom": 332,
+    "kenpom": 331,
     "stoopid": null,
     "stoopid_current": null
    },
    "2437": {
     "ap": null,
     "net": 261,
-    "kenpom": 290,
+    "kenpom": 266,
     "stoopid": null,
     "stoopid_current": null
    },
    "2439": {
     "ap": null,
     "net": 105,
-    "kenpom": 98,
+    "kenpom": 97,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114697,112 +114697,112 @@
    "2441": {
     "ap": null,
     "net": 325,
-    "kenpom": 334,
+    "kenpom": 341,
     "stoopid": null,
     "stoopid_current": null
    },
    "2443": {
     "ap": null,
     "net": 215,
-    "kenpom": 309,
+    "kenpom": 311,
     "stoopid": null,
     "stoopid_current": null
    },
    "2447": {
     "ap": null,
     "net": 250,
-    "kenpom": 308,
+    "kenpom": 309,
     "stoopid": null,
     "stoopid_current": null
    },
    "2448": {
     "ap": null,
     "net": 276,
-    "kenpom": 302,
+    "kenpom": 247,
     "stoopid": null,
     "stoopid_current": null
    },
    "2449": {
     "ap": null,
     "net": 116,
-    "kenpom": 251,
+    "kenpom": 250,
     "stoopid": null,
     "stoopid_current": null
    },
    "245": {
     "ap": null,
     "net": 43,
-    "kenpom": 25,
+    "kenpom": 24,
     "stoopid": 36,
     "stoopid_current": 36
    },
    "2450": {
     "ap": null,
     "net": 317,
-    "kenpom": 341,
+    "kenpom": 338,
     "stoopid": null,
     "stoopid_current": null
    },
    "2453": {
     "ap": null,
     "net": 338,
-    "kenpom": 278,
+    "kenpom": 277,
     "stoopid": null,
     "stoopid_current": null
    },
    "2454": {
     "ap": null,
     "net": 337,
-    "kenpom": 299,
+    "kenpom": 297,
     "stoopid": null,
     "stoopid_current": null
    },
    "2458": {
     "ap": null,
     "net": 148,
-    "kenpom": 292,
+    "kenpom": 293,
     "stoopid": null,
     "stoopid_current": null
    },
    "2459": {
     "ap": null,
     "net": 335,
-    "kenpom": 176,
+    "kenpom": 153,
     "stoopid": null,
     "stoopid_current": null
    },
    "2460": {
     "ap": null,
     "net": 79,
-    "kenpom": 218,
+    "kenpom": 224,
     "stoopid": null,
     "stoopid_current": null
    },
    "2463": {
     "ap": null,
     "net": 189,
-    "kenpom": 175,
+    "kenpom": 176,
     "stoopid": null,
     "stoopid_current": null
    },
    "2464": {
     "ap": null,
     "net": 315,
-    "kenpom": 257,
+    "kenpom": 259,
     "stoopid": null,
     "stoopid_current": null
    },
    "2466": {
     "ap": null,
     "net": 300,
-    "kenpom": 303,
+    "kenpom": 302,
     "stoopid": null,
     "stoopid_current": null
    },
    "2473": {
     "ap": null,
     "net": 175,
-    "kenpom": 268,
+    "kenpom": 269,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114816,28 +114816,28 @@
    "2483": {
     "ap": null,
     "net": 107,
-    "kenpom": 66,
+    "kenpom": 64,
     "stoopid": null,
     "stoopid_current": null
    },
    "249": {
     "ap": null,
     "net": 135,
-    "kenpom": 124,
+    "kenpom": 113,
     "stoopid": null,
     "stoopid_current": null
    },
    "2492": {
     "ap": null,
     "net": 275,
-    "kenpom": 163,
+    "kenpom": 167,
     "stoopid": null,
     "stoopid_current": null
    },
    "25": {
     "ap": null,
     "net": 72,
-    "kenpom": 70,
+    "kenpom": 69,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114858,7 +114858,7 @@
    "2502": {
     "ap": null,
     "net": 145,
-    "kenpom": 166,
+    "kenpom": 171,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114872,21 +114872,21 @@
    "2506": {
     "ap": null,
     "net": 258,
-    "kenpom": 243,
+    "kenpom": 261,
     "stoopid": null,
     "stoopid_current": null
    },
    "2507": {
     "ap": null,
     "net": 78,
-    "kenpom": 63,
+    "kenpom": 67,
     "stoopid": 78,
     "stoopid_current": 78
    },
    "2509": {
     "ap": null,
     "net": 8,
-    "kenpom": 46,
+    "kenpom": 47,
     "stoopid": 45,
     "stoopid_current": 45
    },
@@ -114900,7 +114900,7 @@
    "2511": {
     "ap": null,
     "net": 192,
-    "kenpom": 198,
+    "kenpom": 200,
     "stoopid": 81,
     "stoopid_current": 81
    },
@@ -114914,63 +114914,63 @@
    "2515": {
     "ap": null,
     "net": 252,
-    "kenpom": 184,
+    "kenpom": 194,
     "stoopid": null,
     "stoopid_current": null
    },
    "252": {
     "ap": 21,
     "net": 23,
-    "kenpom": 33,
+    "kenpom": 34,
     "stoopid": 41,
     "stoopid_current": 41
    },
    "2520": {
     "ap": null,
     "net": 357,
-    "kenpom": 361,
+    "kenpom": 355,
     "stoopid": null,
     "stoopid_current": null
    },
    "2523": {
     "ap": null,
     "net": 143,
-    "kenpom": 276,
+    "kenpom": 295,
     "stoopid": null,
     "stoopid_current": null
    },
    "2529": {
     "ap": null,
     "net": 292,
-    "kenpom": 325,
+    "kenpom": 316,
     "stoopid": null,
     "stoopid_current": null
    },
    "253": {
     "ap": null,
     "net": 272,
-    "kenpom": 310,
+    "kenpom": 312,
     "stoopid": null,
     "stoopid_current": null
    },
    "2534": {
     "ap": null,
     "net": 109,
-    "kenpom": 119,
+    "kenpom": 124,
     "stoopid": null,
     "stoopid_current": null
    },
    "2535": {
     "ap": null,
     "net": 213,
-    "kenpom": 187,
+    "kenpom": 191,
     "stoopid": null,
     "stoopid_current": null
    },
    "2539": {
     "ap": null,
     "net": 121,
-    "kenpom": 186,
+    "kenpom": 188,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -114984,49 +114984,49 @@
    "2540": {
     "ap": null,
     "net": 142,
-    "kenpom": 79,
+    "kenpom": 80,
     "stoopid": 44,
     "stoopid_current": 44
    },
    "2541": {
     "ap": null,
     "net": 42,
-    "kenpom": 81,
+    "kenpom": 84,
     "stoopid": 57,
     "stoopid_current": 57
    },
    "2545": {
     "ap": null,
     "net": 295,
-    "kenpom": 288,
+    "kenpom": 284,
     "stoopid": null,
     "stoopid_current": null
    },
    "2546": {
     "ap": null,
     "net": 224,
-    "kenpom": 317,
+    "kenpom": 319,
     "stoopid": null,
     "stoopid_current": null
    },
    "2547": {
     "ap": null,
     "net": 119,
-    "kenpom": 103,
+    "kenpom": 101,
     "stoopid": null,
     "stoopid_current": null
    },
    "2550": {
     "ap": null,
     "net": 53,
-    "kenpom": 68,
+    "kenpom": 66,
     "stoopid": null,
     "stoopid_current": null
    },
    "256": {
     "ap": null,
     "net": 209,
-    "kenpom": 123,
+    "kenpom": 122,
     "stoopid": 66,
     "stoopid_current": 66
    },
@@ -115040,28 +115040,28 @@
    "2565": {
     "ap": null,
     "net": 259,
-    "kenpom": 296,
+    "kenpom": 294,
     "stoopid": null,
     "stoopid_current": null
    },
    "2567": {
     "ap": null,
     "net": 40,
-    "kenpom": 91,
+    "kenpom": 89,
     "stoopid": null,
     "stoopid_current": null
    },
    "2569": {
     "ap": null,
     "net": 356,
-    "kenpom": 346,
+    "kenpom": 343,
     "stoopid": null,
     "stoopid_current": null
    },
    "257": {
     "ap": null,
     "net": 161,
-    "kenpom": 125,
+    "kenpom": 128,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115089,77 +115089,77 @@
    "258": {
     "ap": 2,
     "net": 16,
-    "kenpom": 13,
+    "kenpom": 11,
     "stoopid": 8,
     "stoopid_current": 8
    },
    "2582": {
     "ap": null,
     "net": 279,
-    "kenpom": 304,
+    "kenpom": 300,
     "stoopid": null,
     "stoopid_current": null
    },
    "259": {
     "ap": null,
     "net": 56,
-    "kenpom": 49,
+    "kenpom": 51,
     "stoopid": null,
     "stoopid_current": null
    },
    "2599": {
     "ap": 15,
     "net": 13,
-    "kenpom": 12,
+    "kenpom": 10,
     "stoopid": 17,
     "stoopid_current": 17
    },
    "26": {
     "ap": 14,
     "net": 31,
-    "kenpom": 19,
+    "kenpom": 18,
     "stoopid": 42,
     "stoopid_current": 42
    },
    "2603": {
     "ap": null,
     "net": 111,
-    "kenpom": 126,
+    "kenpom": 125,
     "stoopid": null,
     "stoopid_current": null
    },
    "2608": {
     "ap": null,
     "net": 24,
-    "kenpom": 38,
+    "kenpom": 41,
     "stoopid": 23,
     "stoopid_current": 23
    },
    "261": {
     "ap": null,
     "net": 229,
-    "kenpom": 256,
+    "kenpom": 257,
     "stoopid": 64,
     "stoopid_current": 64
    },
    "2612": {
     "ap": null,
     "net": 231,
-    "kenpom": 343,
+    "kenpom": 344,
     "stoopid": null,
     "stoopid_current": null
    },
    "2617": {
     "ap": null,
     "net": 89,
-    "kenpom": 140,
+    "kenpom": 137,
     "stoopid": 55,
     "stoopid_current": 55
    },
    "2619": {
     "ap": null,
     "net": 233,
-    "kenpom": 200,
+    "kenpom": 185,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115173,21 +115173,21 @@
    "2627": {
     "ap": null,
     "net": 230,
-    "kenpom": 211,
+    "kenpom": 210,
     "stoopid": null,
     "stoopid_current": null
    },
    "2628": {
     "ap": null,
     "net": 39,
-    "kenpom": 42,
+    "kenpom": 39,
     "stoopid": null,
     "stoopid_current": null
    },
    "2630": {
     "ap": null,
     "net": 207,
-    "kenpom": 180,
+    "kenpom": 181,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115201,14 +115201,14 @@
    "2634": {
     "ap": null,
     "net": 176,
-    "kenpom": 194,
+    "kenpom": 187,
     "stoopid": 79,
     "stoopid_current": 79
    },
    "2635": {
     "ap": null,
     "net": 308,
-    "kenpom": 113,
+    "kenpom": 115,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115229,7 +115229,7 @@
    "264": {
     "ap": null,
     "net": 55,
-    "kenpom": 92,
+    "kenpom": 91,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115250,14 +115250,14 @@
    "2643": {
     "ap": null,
     "net": 346,
-    "kenpom": 280,
+    "kenpom": 304,
     "stoopid": null,
     "stoopid_current": null
    },
    "2649": {
     "ap": null,
     "net": 134,
-    "kenpom": 145,
+    "kenpom": 146,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115271,21 +115271,21 @@
    "2653": {
     "ap": null,
     "net": 137,
-    "kenpom": 213,
+    "kenpom": 216,
     "stoopid": null,
     "stoopid_current": null
    },
    "2655": {
     "ap": null,
     "net": 206,
-    "kenpom": 196,
+    "kenpom": 199,
     "stoopid": null,
     "stoopid_current": null
    },
    "2670": {
     "ap": null,
     "net": 44,
-    "kenpom": 57,
+    "kenpom": 58,
     "stoopid": 24,
     "stoopid_current": 24
    },
@@ -115306,28 +115306,28 @@
    "2681": {
     "ap": null,
     "net": 303,
-    "kenpom": 328,
+    "kenpom": 332,
     "stoopid": null,
     "stoopid_current": null
    },
    "269": {
     "ap": null,
     "net": 93,
-    "kenpom": 40,
+    "kenpom": 29,
     "stoopid": 52,
     "stoopid_current": 52
    },
    "2692": {
     "ap": null,
     "net": 203,
-    "kenpom": 321,
+    "kenpom": 322,
     "stoopid": null,
     "stoopid_current": null
    },
    "2697": {
     "ap": null,
     "net": null,
-    "kenpom": 331,
+    "kenpom": 330,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115341,14 +115341,14 @@
    "27": {
     "ap": null,
     "net": 273,
-    "kenpom": 199,
+    "kenpom": 202,
     "stoopid": null,
     "stoopid_current": null
    },
    "270": {
     "ap": null,
     "net": 253,
-    "kenpom": 246,
+    "kenpom": 272,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115362,42 +115362,42 @@
    "2711": {
     "ap": null,
     "net": 283,
-    "kenpom": 135,
+    "kenpom": 152,
     "stoopid": null,
     "stoopid_current": null
    },
    "2717": {
     "ap": null,
     "net": 225,
-    "kenpom": 219,
+    "kenpom": 197,
     "stoopid": null,
     "stoopid_current": null
    },
    "2724": {
     "ap": null,
     "net": 70,
-    "kenpom": 48,
+    "kenpom": 50,
     "stoopid": 27,
     "stoopid_current": 27
    },
    "2729": {
     "ap": null,
     "net": 127,
-    "kenpom": 167,
+    "kenpom": 163,
     "stoopid": null,
     "stoopid_current": null
    },
    "2737": {
     "ap": null,
     "net": 129,
-    "kenpom": 294,
+    "kenpom": 291,
     "stoopid": null,
     "stoopid_current": null
    },
    "2739": {
     "ap": null,
     "net": 218,
-    "kenpom": 269,
+    "kenpom": 246,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115411,14 +115411,14 @@
    "275": {
     "ap": null,
     "net": 27,
-    "kenpom": 65,
+    "kenpom": 76,
     "stoopid": 77,
     "stoopid_current": 77
    },
    "2750": {
     "ap": null,
     "net": 125,
-    "kenpom": 94,
+    "kenpom": 102,
     "stoopid": 70,
     "stoopid_current": 70
    },
@@ -115439,21 +115439,21 @@
    "2754": {
     "ap": null,
     "net": 219,
-    "kenpom": 239,
+    "kenpom": 230,
     "stoopid": null,
     "stoopid_current": null
    },
    "2755": {
     "ap": null,
     "net": 305,
-    "kenpom": 267,
+    "kenpom": 271,
     "stoopid": null,
     "stoopid_current": null
    },
    "276": {
     "ap": null,
     "net": 170,
-    "kenpom": 153,
+    "kenpom": 151,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115467,77 +115467,77 @@
    "2771": {
     "ap": null,
     "net": 178,
-    "kenpom": 205,
+    "kenpom": 203,
     "stoopid": 67,
     "stoopid_current": 67
    },
    "278": {
     "ap": null,
     "net": 151,
-    "kenpom": 168,
+    "kenpom": 173,
     "stoopid": null,
     "stoopid_current": null
    },
    "279": {
     "ap": null,
     "net": 114,
-    "kenpom": 134,
+    "kenpom": 135,
     "stoopid": null,
     "stoopid_current": null
    },
    "28": {
     "ap": null,
     "net": 124,
-    "kenpom": 162,
+    "kenpom": 166,
     "stoopid": null,
     "stoopid_current": null
    },
    "2803": {
     "ap": null,
     "net": 354,
-    "kenpom": 277,
+    "kenpom": 286,
     "stoopid": null,
     "stoopid_current": null
    },
    "2815": {
     "ap": null,
     "net": 264,
-    "kenpom": 282,
+    "kenpom": 308,
     "stoopid": null,
     "stoopid_current": null
    },
    "282": {
     "ap": null,
     "net": 217,
-    "kenpom": 241,
+    "kenpom": 242,
     "stoopid": null,
     "stoopid_current": null
    },
    "2837": {
     "ap": null,
     "net": 304,
-    "kenpom": 281,
+    "kenpom": 279,
     "stoopid": null,
     "stoopid_current": null
    },
    "284": {
     "ap": null,
     "net": 332,
-    "kenpom": 329,
+    "kenpom": 335,
     "stoopid": null,
     "stoopid_current": null
    },
    "2856": {
     "ap": null,
     "net": 98,
-    "kenpom": 311,
+    "kenpom": 310,
     "stoopid": null,
     "stoopid_current": null
    },
    "2870": {
     "ap": null,
     "net": 254,
-    "kenpom": 273,
+    "kenpom": 280,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115558,42 +115558,42 @@
    "290": {
     "ap": null,
     "net": 221,
-    "kenpom": 279,
+    "kenpom": 276,
     "stoopid": null,
     "stoopid_current": null
    },
    "2900": {
     "ap": null,
     "net": 113,
-    "kenpom": 148,
+    "kenpom": 174,
     "stoopid": 56,
     "stoopid_current": 56
    },
    "2908": {
     "ap": null,
     "net": 302,
-    "kenpom": 353,
+    "kenpom": 349,
     "stoopid": null,
     "stoopid_current": null
    },
    "2916": {
     "ap": null,
     "net": 280,
-    "kenpom": 326,
+    "kenpom": 323,
     "stoopid": null,
     "stoopid_current": null
    },
    "292": {
     "ap": null,
     "net": 126,
-    "kenpom": 235,
+    "kenpom": 236,
     "stoopid": null,
     "stoopid_current": null
    },
    "2934": {
     "ap": null,
     "net": 330,
-    "kenpom": 210,
+    "kenpom": 212,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115607,28 +115607,28 @@
    "295": {
     "ap": null,
     "net": 255,
-    "kenpom": 142,
+    "kenpom": 134,
     "stoopid": null,
     "stoopid_current": null
    },
    "299": {
     "ap": null,
     "net": 257,
-    "kenpom": 244,
+    "kenpom": 243,
     "stoopid": null,
     "stoopid_current": null
    },
    "30": {
     "ap": 22,
     "net": 77,
-    "kenpom": 29,
+    "kenpom": 30,
     "stoopid": 38,
     "stoopid_current": 38
    },
    "300": {
     "ap": null,
     "net": 120,
-    "kenpom": 110,
+    "kenpom": 107,
     "stoopid": 63,
     "stoopid_current": 63
    },
@@ -115642,21 +115642,21 @@
    "302": {
     "ap": null,
     "net": 179,
-    "kenpom": 233,
+    "kenpom": 231,
     "stoopid": null,
     "stoopid_current": null
    },
    "304": {
     "ap": null,
     "net": 239,
-    "kenpom": 249,
+    "kenpom": 248,
     "stoopid": null,
     "stoopid_current": null
    },
    "305": {
     "ap": null,
     "net": 101,
-    "kenpom": 41,
+    "kenpom": 44,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115670,63 +115670,63 @@
    "309": {
     "ap": null,
     "net": 313,
-    "kenpom": 289,
+    "kenpom": 287,
     "stoopid": null,
     "stoopid_current": null
    },
    "3101": {
     "ap": null,
     "net": 177,
-    "kenpom": 250,
+    "kenpom": 251,
     "stoopid": null,
     "stoopid_current": null
    },
    "311": {
     "ap": null,
     "net": 339,
-    "kenpom": 323,
+    "kenpom": 329,
     "stoopid": null,
     "stoopid_current": null
    },
    "314": {
     "ap": null,
     "net": 234,
-    "kenpom": 272,
+    "kenpom": 275,
     "stoopid": null,
     "stoopid_current": null
    },
    "315": {
     "ap": null,
     "net": 340,
-    "kenpom": 344,
+    "kenpom": 340,
     "stoopid": null,
     "stoopid_current": null
    },
    "322": {
     "ap": null,
     "net": 324,
-    "kenpom": 266,
+    "kenpom": 270,
     "stoopid": null,
     "stoopid_current": null
    },
    "324": {
     "ap": null,
     "net": 226,
-    "kenpom": 284,
+    "kenpom": 285,
     "stoopid": null,
     "stoopid_current": null
    },
    "325": {
     "ap": null,
     "net": 318,
-    "kenpom": 312,
+    "kenpom": 305,
     "stoopid": null,
     "stoopid_current": null
    },
    "326": {
     "ap": null,
     "net": 237,
-    "kenpom": 61,
+    "kenpom": 60,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115740,28 +115740,28 @@
    "331": {
     "ap": null,
     "net": 204,
-    "kenpom": 203,
+    "kenpom": 209,
     "stoopid": null,
     "stoopid_current": null
    },
    "333": {
     "ap": 24,
     "net": 14,
-    "kenpom": 37,
+    "kenpom": 38,
     "stoopid": 29,
     "stoopid_current": 29
    },
    "338": {
     "ap": null,
     "net": 147,
-    "kenpom": 165,
+    "kenpom": 169,
     "stoopid": null,
     "stoopid_current": null
    },
    "339": {
     "ap": null,
     "net": 307,
-    "kenpom": 247,
+    "kenpom": 218,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115775,14 +115775,14 @@
    "349": {
     "ap": null,
     "net": 336,
-    "kenpom": 340,
+    "kenpom": 342,
     "stoopid": null,
     "stoopid_current": null
    },
    "350": {
     "ap": null,
     "net": 100,
-    "kenpom": 112,
+    "kenpom": 111,
     "stoopid": 33,
     "stoopid_current": 33
    },
@@ -115796,14 +115796,14 @@
    "357": {
     "ap": null,
     "net": 190,
-    "kenpom": 212,
+    "kenpom": 211,
     "stoopid": null,
     "stoopid_current": null
    },
    "36": {
     "ap": null,
     "net": 88,
-    "kenpom": 100,
+    "kenpom": 98,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115817,35 +115817,35 @@
    "399": {
     "ap": null,
     "net": 326,
-    "kenpom": 349,
+    "kenpom": 350,
     "stoopid": null,
     "stoopid_current": null
    },
    "41": {
     "ap": 16,
     "net": 9,
-    "kenpom": 10,
+    "kenpom": 12,
     "stoopid": 4,
     "stoopid_current": 4
    },
    "43": {
     "ap": null,
     "net": 74,
-    "kenpom": 164,
+    "kenpom": 190,
     "stoopid": null,
     "stoopid_current": null
    },
    "44": {
     "ap": null,
     "net": 256,
-    "kenpom": 159,
+    "kenpom": 165,
     "stoopid": 68,
     "stoopid_current": 68
    },
    "45": {
     "ap": null,
     "net": 92,
-    "kenpom": 96,
+    "kenpom": 92,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115859,35 +115859,35 @@
    "47": {
     "ap": null,
     "net": 194,
-    "kenpom": 173,
+    "kenpom": 175,
     "stoopid": 28,
     "stoopid_current": 28
    },
    "48": {
     "ap": null,
     "net": 284,
-    "kenpom": 192,
+    "kenpom": 168,
     "stoopid": null,
     "stoopid_current": null
    },
    "5": {
     "ap": null,
     "net": 118,
-    "kenpom": 161,
+    "kenpom": 164,
     "stoopid": null,
     "stoopid_current": null
    },
    "50": {
     "ap": null,
     "net": 311,
-    "kenpom": 364,
+    "kenpom": 363,
     "stoopid": null,
     "stoopid_current": null
    },
    "52": {
     "ap": null,
     "net": 63,
-    "kenpom": 51,
+    "kenpom": 46,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115901,14 +115901,14 @@
    "55": {
     "ap": null,
     "net": 214,
-    "kenpom": 189,
+    "kenpom": 186,
     "stoopid": null,
     "stoopid_current": null
    },
    "56": {
     "ap": null,
     "net": 312,
-    "kenpom": 300,
+    "kenpom": 303,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115922,14 +115922,14 @@
    "58": {
     "ap": null,
     "net": 45,
-    "kenpom": 89,
+    "kenpom": 88,
     "stoopid": null,
     "stoopid_current": null
    },
    "59": {
     "ap": null,
     "net": 169,
-    "kenpom": 143,
+    "kenpom": 142,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -115943,105 +115943,105 @@
    "61": {
     "ap": null,
     "net": 33,
-    "kenpom": 60,
+    "kenpom": 61,
     "stoopid": 61,
     "stoopid_current": 61
    },
    "62": {
     "ap": null,
     "net": 103,
-    "kenpom": 178,
+    "kenpom": 170,
     "stoopid": null,
     "stoopid_current": null
    },
    "66": {
     "ap": null,
     "net": 7,
-    "kenpom": 24,
+    "kenpom": 25,
     "stoopid": 13,
     "stoopid_current": 13
    },
    "68": {
     "ap": null,
     "net": 60,
-    "kenpom": 74,
+    "kenpom": 70,
     "stoopid": null,
     "stoopid_current": null
    },
    "70": {
     "ap": null,
     "net": 152,
-    "kenpom": 248,
+    "kenpom": 249,
     "stoopid": null,
     "stoopid_current": null
    },
    "71": {
     "ap": null,
     "net": 117,
-    "kenpom": 255,
+    "kenpom": 278,
     "stoopid": null,
     "stoopid_current": null
    },
    "77": {
     "ap": null,
     "net": 61,
-    "kenpom": 115,
+    "kenpom": 117,
     "stoopid": null,
     "stoopid_current": null
    },
    "79": {
     "ap": null,
     "net": 122,
-    "kenpom": 152,
+    "kenpom": 150,
     "stoopid": null,
     "stoopid_current": null
    },
    "8": {
     "ap": null,
     "net": 18,
-    "kenpom": 35,
+    "kenpom": 37,
     "stoopid": 22,
     "stoopid_current": 22
    },
    "82": {
     "ap": null,
     "net": 115,
-    "kenpom": 129,
+    "kenpom": 127,
     "stoopid": 48,
     "stoopid_current": 48
    },
    "84": {
     "ap": 19,
     "net": 41,
-    "kenpom": 23,
+    "kenpom": 19,
     "stoopid": 51,
     "stoopid_current": 51
    },
    "85": {
     "ap": null,
     "net": 319,
-    "kenpom": 286,
+    "kenpom": 289,
     "stoopid": null,
     "stoopid_current": null
    },
    "87": {
     "ap": null,
     "net": 95,
-    "kenpom": 55,
+    "kenpom": 56,
     "stoopid": null,
     "stoopid_current": null
    },
    "88": {
     "ap": null,
     "net": 345,
-    "kenpom": 336,
+    "kenpom": 334,
     "stoopid": null,
     "stoopid_current": null
    },
    "9": {
     "ap": null,
     "net": 73,
-    "kenpom": 82,
+    "kenpom": 77,
     "stoopid": null,
     "stoopid_current": null
    },
@@ -116055,42 +116055,42 @@
    "93": {
     "ap": null,
     "net": 110,
-    "kenpom": 69,
+    "kenpom": 68,
     "stoopid": 62,
     "stoopid_current": 62
    },
    "94": {
     "ap": null,
     "net": 186,
-    "kenpom": 263,
+    "kenpom": 256,
     "stoopid": null,
     "stoopid_current": null
    },
    "96": {
     "ap": null,
     "net": 28,
-    "kenpom": 53,
+    "kenpom": 55,
     "stoopid": 35,
     "stoopid_current": 35
    },
    "97": {
     "ap": 7,
     "net": 19,
-    "kenpom": 15,
+    "kenpom": 23,
     "stoopid": 18,
     "stoopid_current": 18
    },
    "98": {
     "ap": null,
     "net": 156,
-    "kenpom": 102,
+    "kenpom": 109,
     "stoopid": 59,
     "stoopid_current": 59
    },
    "99": {
     "ap": 17,
     "net": 75,
-    "kenpom": 36,
+    "kenpom": 35,
     "stoopid": null,
     "stoopid_current": null
    }
@@ -116098,9 +116098,10 @@
   "sources": {
    "ap": {
     "source": "ap",
-    "fetched_at": "2026-12-05T05:03:37Z",
+    "fetched_at": "2026-12-05T21:54:26Z",
     "status": "fresh",
-    "used": "new"
+    "used": "same",
+    "poll_date": "2026-11-30"
    },
    "net": {
     "source": "net",
@@ -116110,11 +116111,11 @@
    },
    "kenpom": {
     "source": "kenpom",
-    "fetched_at": null,
-    "status": "snapshot",
+    "fetched_at": "2026-12-05T21:54:26Z",
+    "status": "fresh",
     "note": "always None: kenpom.com is behind a bot check; no permitted automated source",
     "used": "new",
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-05",
     "unmatched": 0
    },
    "stoopid": {
