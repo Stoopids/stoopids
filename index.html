@@ -3803,7 +3803,8 @@ function b27LiveHtml(){
 function b27Face(b){const text=String(b&&b.text||'');let dt=null;try{dt=S25.dateFrom(text,b&&b.created_at?S25.etDay(b.created_at):undefined)}catch(e){}if(!dt)return {face:text,gameDate:''};const k=SHARED_UI.whenKind(b);let whenD='';if(k==='date'&&SHARED_UI.estOk(b.est))whenD=b.est;else if(k==='game'){const rd=s25BetRd(b);if(rd&&rd.d)whenD=rd.d}if(k==='game'&&whenD&&dt.d===whenD)return {face:text,gameDate:''};const face=text.replace(dt.raw,' ').replace(/\s+,/g,',').replace(/,\s*(,|$)/g,'$1').replace(/^[, ]+|[, ]+$/g,'').replace(/\s{2,}/g,' ').trim();return {face:face||text,gameDate:dt.raw.trim()}}
 function b27SettleKind(b){const k=SHARED_UI.whenKind(b);if(k==='game'||k==='season'||k==='date')return k;const rd=typeof s25BetRd==='function'?s25BetRd(b):b&&b.rd;if(rd&&rd.k&&rd.k!=='manual'&&rd.t&&rd.o&&rd.d)return 'game';return 'unknown'}
 function b27SettlesLabel(b){if(b&&b.legs&&b.legs.length>=2)return 'Settles: when the last game ends';const k=b27SettleKind(b);if(k==='game')return 'Settles: when the game ends';if(k==='season')return 'Settles: end of season';if(k==='date')return 'Settles: '+SHARED_UI.estLabel(b.est);return 'Settles: date not set'}
-function b27CardDate(b){let iso='';try{const rd=s25BetRd(b);if(rd&&rd.d&&/^\d{4}-\d{2}-\d{2}$/.test(rd.d))iso=rd.d}catch(e){}if(!iso&&SHARED_UI.whenKind(b)==='date'&&SHARED_UI.estOk(b.est))iso=b.est;if(!iso)return '';const p=iso.split('-'),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1],y=+p[0];return mo+' '+Number(p[2])+(y!==new Date().getFullYear()?', '+y:'')}
+function b27ShownDate(b){if(!b||b.kind==='pool')return '';try{const dt=S25.dateFrom(String(b.text||''),b.created_at?S25.etDay(b.created_at):undefined);if(dt&&/^\d{4}-\d{2}-\d{2}$/.test(dt.d))return dt.d}catch(e){}const rd=b.rd;if(rd&&rd.k&&rd.k!=='manual'&&/^\d{4}-\d{2}-\d{2}$/.test(rd.d||''))return rd.d;if(window.SHARED_UI&&SHARED_UI.whenKind(b)==='date'&&SHARED_UI.estOk(b.est))return b.est;return ''}
+function b27CardDate(b){const iso=b27ShownDate(b);if(!iso)return '';const p=iso.split('-'),mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1],y=+p[0];return mo+' '+Number(p[2])+(y!==new Date().getFullYear()?', '+y:'')}
 function b27Matchup(b){let rd=null;try{rd=s25BetRd(b)}catch(e){}if(rd&&rd.k&&rd.k!=='manual'&&rd.t&&rd.o)return rd.t+' v '+rd.o;let t=b27Clean(b&&b.text||'');try{const dt=S25.dateFrom(t,b&&b.created_at?S25.etDay(b.created_at):undefined);if(dt&&dt.raw)t=t.replace(dt.raw,' ')}catch(e){}return t.replace(/\s+(?:vs\.?|versus)\s+/ig,' v ').replace(/\s+,/g,',').replace(/^[, ]+|[, ]+$/g,'').replace(/\s{2,}/g,' ').trim()}
 function b27SettlesHtml(b){const lab=esc(b27SettlesLabel(b)),open=!!(estDraft&&estDraft.id===b.id);if(!s24EstOwner(b))return `<div class="b27-set"><span class="b27-pill b27-pill-plain">${lab}</span></div>`;return `<div class="b27-set"><button type="button" class="b27-pill" data-settles="${esc(b.id)}" aria-expanded="${open?'true':'false'}" aria-controls="settles-${esc(b.id)}" onclick="s24EditStart('${b.id}')"${U.busy?' disabled':''}>${lab}<span class="b27-chev" aria-hidden="true"></span></button>${open?s24EstHtml(b):''}</div>`}
 function b27DayBit(iso){return /^\d{4}-\d{2}-\d{2}$/.test(iso||'')?etLabel(iso):''}
@@ -3845,7 +3846,7 @@ function b27Card(b,me){
   const whoLine=(b.n?'Bet #'+b.n+' · ':'')+Bk+(OPd.length?' v '+OPd.join(', '):''),stLabel=(st==='push'?'Wash':st==='backer'?Bk+' won':st==='other'?(BU?'Managers won':Ot+' won'):st==='void'?'Cancelled':(stTxt||'Unsettled')).trim();
   const sides=b.kind==='pool'?'':b27FaceSides(b),whoStake=b.kind==='pool'?Bk+' v '+OPd.join(', '):b27FaceWhoStake(b);
   const onlyLine=b27NeedsOther(b,me)?'<div class="note b27-onlyc">Only people in the bet can settle it.</div>':'';
-  const day=b27DayBit(bits&&bits.day)||b27CardDate(b);
+  const day=b27DayBit(b27ShownDate(b));
   let h=`<div class="card b27-c${ready?' b27-ready':''}${U.flashBet===b.id?' act-flash':''}"${/*<S24-EDIT>*/s24Attr('b',b.id)/*</S24-EDIT>*/}><div class="s24hd"><b>${esc(stLabel?whoLine+' · '+stLabel:whoLine)}</b>${/*<S24-EDIT>*/s24FixBadge(b)/*</S24-EDIT>*/}${/*<S24-EDIT>*/s24LinkBtn('bets',b.id,'bet')/*</S24-EDIT>*/}</div>
    ${sides?`<div class="b27-t">${esc(sides)}</div>`:''}${b27ParlayHtml(b)}<div class="b27-m">${esc(whoStake)}</div>${onlyLine}${!settled?`<div class="b27-meta">${day?`<span>${esc(day)}</span>`:''}${b27SettlesHtml(b)}</div>`:day?`<div class="b27-meta"><span>${esc(day)}</span></div>`:''}`;
   let del='',who='';
@@ -5082,7 +5083,7 @@ html body.haslive a[data-tab=games],html body.haslive .rkseg-b[data-gm=upcoming]
 html body #main>.segrow,html body #main .gfone>.gfrow,html body #main>.tapf{position:sticky;top:var(--navh,56px);z-index:35;background:var(--bg,#0e121b);box-sizing:border-box}
 html body #main>.segrow,html body #main>.tapf{margin-top:0}
 html body #main>.tabs.ob-seg{position:sticky!important;top:var(--navh,56px);z-index:35;background:var(--bg,#0e121b);box-sizing:border-box;margin-top:0}
-@media (max-width:640px){html body #main>.tabs.ob-seg.ob-phone{margin-left:-16px;margin-right:-16px;padding:4px 10px 6px;width:auto;max-width:none}}
+@media (max-width:640px){html body #main>.tabs.ob-seg.ob-phone{padding:4px 10px 6px}}
 @media (max-width:700px){
  html body #main>.segrow,html body #main .gfone>.gfrow,html body #main>.tapf{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;padding-top:4px;padding-bottom:6px;width:auto}
  html body #main>.segrow{gap:6px}
@@ -5127,7 +5128,7 @@ html body .b27-fine{width:100%;max-width:100%;box-sizing:border-box;margin:12px 
 html body .b27-fine b{color:var(--tx,#eee)}
 html body #main>.segrow .rkseg>.rkseg-b:not(.segref):not(.gref),html body #main .gfone .rkseg>.rkseg-b:not(.gref),html body #main>.tabs.ob-seg>button,html body #main>.tapf>button{height:42px!important;min-height:42px!important;max-height:42px!important;padding:0 16px!important;font-size:15px!important;line-height:40px!important}
 @media (max-width:999px){
- html body #main>.tabs.ob-seg.ob-phone{display:inline-flex!important;flex-flow:row nowrap!important;justify-content:flex-start!important;align-items:center!important;width:max-content!important;max-width:100%!important;gap:4px!important}
+ html body #main>.tabs.ob-seg.ob-phone{display:inline-flex!important;flex-flow:row nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:4px!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;background:var(--bg,#0e121b)!important}
  html body #main>.tabs.ob-seg.ob-phone>button{flex:0 0 auto!important;width:auto!important;height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 6px!important;font-size:11px!important;line-height:30px!important}
  html body #main>.tabs.ob-seg.ob-phone>button[data-ob="nfl"]{padding-left:16px!important;padding-right:16px!important}
 }
