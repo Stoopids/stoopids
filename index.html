@@ -544,6 +544,8 @@ nav a.nt{text-decoration:none}
 /*</S29D-GGRID>*/
 /*<S29D-NEWBETS>*/ /* Bets tab: yellow new-bets count top-right, red chat count with a small 💬 top-left (existing .nu, label prefixed) */
 nav a.nt .s29nb,nav .nm-b>.s29nb,.nm-i>.s29nb{position:absolute;top:1px;right:2px;min-width:15px;background:#FFD400;color:#111;border-radius:99px;font-size:9px;font-weight:900;line-height:1;padding:2px 4px;text-align:center;pointer-events:none}
+nav a.nt[data-tab="bets27"]>.s29nb,nav a.nt[data-tab="bets"]>.s29nb{white-space:nowrap;width:max-content;max-width:none;overflow:visible}
+nav a.nt[data-tab="bets27"]:has(>.s29nb)>.nb,nav a.nt[data-tab="bets"]:has(>.s29nb)>.nb{display:none}
 nav .nm-b.on>.s29nb,.nm-i.on>.s29nb{background:#111;color:#FFD400}
 /*</S29D-NEWBETS>*/
 /*<S29D-HNB>*/.s29-hnb>h3{margin:12px 0 6px;font-size:1.05em}.s29-hnb{scroll-margin-top:8px}/*</S29D-HNB>*/
@@ -2778,7 +2780,7 @@ function s29NbCount(){const seen=s29NbSeen();if(!(U.doc&&U.doc.bets))return 0;le
 function s29NbListOn(){return tab==='bets27'&&typeof OB_VIEW!=='undefined'&&OB_VIEW==='all'}
 function s29NbUpdate(){const nav=$('#nav');if(!nav||!D)return;if(s29NbListOn())lsSet(S29NB_KEY,new Date().toISOString());
   const a=nav.querySelector('a.nt[data-tab="bets27"]')||nav.querySelector('a.nt[data-tab="bets"]');if(!a)return;const n=s29NbListOn()?0:s29NbCount();let e=a.querySelector('.s29nb');
-  if(!n){if(e)e.remove();return}if(!e){e=document.createElement('b');e.className='s29nb';e.setAttribute('aria-hidden','true');a.appendChild(e)}e.textContent=n>99?'99+':String(n);a.title=n+' new bet'+(n>1?'s':'')}
+  if(!n){if(e)e.remove();return}if(!e){e=document.createElement('b');e.className='s29nb';e.setAttribute('aria-hidden','true');a.appendChild(e)}const num=n>99?'99+':String(n);e.textContent=a.querySelector(':scope>.nb')?'new '+num:num;a.title=n+' new bet'+(n>1?'s':'')}
 setInterval(()=>{try{s29NbUpdate()}catch(_){}},3000);
 /*</S29D-NEWBETS>*/
 /*<STEP12-RECAPNEW>*/ // yellow count on the Recap tab = weekly write-ups (RECAPS) this device has not opened yet. Same pill as the Bets new-bet count. Seen = date|title keys in localStorage, written only when Recap is actually open. A missing key means none seen (Week 1 counts). v1 (stoopids_recap_seen) marked the list on first paint, so it could not tell "opened" from "loaded". localStorage only, nothing remote.
