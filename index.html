@@ -985,7 +985,7 @@ main,#main{padding-top:6px!important}
   </div>
 </section><!--</CHAT>-->
 <footer id="foot"></footer>
-<script src="shared/ui.js?v=1.86.29"></script>
+<script src="shared/ui.js?v=1.86.30"></script>
 <script src="archive.js?v=1"></script>
 <script src="league.config.js?v=1"></script>
 <script>
@@ -3290,7 +3290,7 @@ function b27Valid0(x,names){/*</V25>*/
   if(!Number.isInteger(n)||n<1||!isFinite(t)||typeof x.text!=='string')return null;
   const status=['open','backer','other','push','void'].includes(x.status)?x.status:'open';
   const legs=b27Legs(x);
-  return {id:x.id,n,backer:x.backer,other:x.other,/*<BUNDLE>*/...(opps.length>1?{opponents:opps}:{}),/*</BUNDLE>*/amt:st,odds:{a,b},text:b27Clean(x.text),created_at:new Date(t).toISOString(),status,settled_at:x.settled_at&&isFinite(Date.parse(x.settled_at))?new Date(x.settled_at).toISOString():null/*<MULTI-BET>*/,g:typeof x.g==='string'&&/^[a-z0-9]{6,24}$/.test(x.g)?x.g:undefined/*</MULTI-BET>*//*<S24-EDIT>*/,...s24ValidExtra(x,status,opps)/*</S24-EDIT>*/,...b27WhenFields(x)/*<S25>*/,...s25ValidExtra(x,names,status)/*</S25>*//*<S29E-POSTED>*/,...(typeof x.postedBy==='string'&&names.includes(legacyOwner(x.postedBy))?{postedBy:legacyOwner(x.postedBy)}:{}),...(x.postedAt&&isFinite(Date.parse(x.postedAt))?{postedAt:new Date(x.postedAt).toISOString()}:{})/*</S29E-POSTED>*/,...(legs?{legs}:{})};
+  return {id:x.id,n,backer:x.backer,other:x.other,/*<BUNDLE>*/...(opps.length>1?{opponents:opps}:{}),/*</BUNDLE>*/amt:st,odds:{a,b},text:b27Clean(x.text),created_at:new Date(t).toISOString(),status,settled_at:x.settled_at&&isFinite(Date.parse(x.settled_at))?new Date(x.settled_at).toISOString():null/*<MULTI-BET>*/,g:typeof x.g==='string'&&/^[a-z0-9]{6,24}$/.test(x.g)?x.g:undefined/*</MULTI-BET>*//*<S24-EDIT>*/,...s24ValidExtra(x,status,opps)/*</S24-EDIT>*/,...b27WhenFields(x)/*<S25>*/,...s25ValidExtra(x,names,status)/*</S25>*//*<S29E-POSTED>*/,...(typeof x.postedBy==='string'&&names.includes(legacyOwner(x.postedBy))?{postedBy:legacyOwner(x.postedBy)}:{}),...(x.postedAt&&isFinite(Date.parse(x.postedAt))?{postedAt:new Date(x.postedAt).toISOString()}:{})/*</S29E-POSTED>*/,...(legs?{legs}:{}),...(typeof x.req==='string'&&/^rq[a-z0-9]{8,22}$/.test(x.req)?{req:x.req}:{})};
 }
 function b27Parse(txt,names){
   try{if(!txt||!txt.trim())return [];let d=JSON.parse(txt);if(typeof d==='string')d=JSON.parse(d);
@@ -3866,7 +3866,7 @@ function b27Card(b,me){
   return h+fix+`<div class="b27-foot">${posted}${/*<S25>*/s25RxHtml(b,me)/*</S25>*/}</div></div>`;
 }
 function b27PostedLine(b){const who=b&&b.postedBy?b27MgrShort(b.postedBy):'',placed=s25dWhen((b&&(b.postedAt||b.created_at))||''),done=['backer','other','push'].includes(b&&b.status),settled=done?s25dWhen(b.settled_at):'';
-  const bits=[];if(who)bits.push('Posted by '+who);if(placed)bits.push('Placed '+placed);if(settled)bits.push('Settled '+settled);
+  const bits=[];if(b&&b.req){const reqBy=b27MgrShort(b.backer),accBy=b27MgrShort(b.postedBy||b.other);if(reqBy&&accBy)bits.push('Requested by '+reqBy+', accepted by '+accBy)}else if(who)bits.push('Posted by '+who);if(placed)bits.push('Placed '+placed);if(settled)bits.push('Settled '+settled);
   return bits.length?`<div class="b27-ts">${esc(bits.join(' · '))}</div>`:''}
 /*<OWES-TABLE>*/
 const b27E1=e=>{e=String(e||'');try{return new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(e)[Symbol.iterator]().next().value.segment}catch(_){return Array.from(e)[0]||''}};   // first emoji only (phones: two-emoji names stay short)
@@ -3942,7 +3942,7 @@ function b27MlGame(){const t=String(U.text||'').toLowerCase(),list=(D.games||[])
   return list.find(g=>typeof qbOk==='function'&&qbOk(g))||null}
 function b27MlHtml(){const g=b27MlGame();if(!g||typeof SHARED_UI==='undefined'||!SHARED_UI.mlPills)return '';return '<div class="qbs-r qbs-mkt"><span class="qbs-l">ML</span><span class="qbs-s">'+SHARED_UI.mlPills(g,{e:esc,name:qbNm,stake:U.amt||5,attr:i=>`onclick="b27Ml('${esc(g.id)}',${i})"`})+'</span></div>'}
 function b27Ml(id,i){const g=(D.games||[]).find(x=>String(x.id)===String(id)),q=g&&SHARED_UI.mlQuote(g);if(!q)return;const side=i?g.home:g.away,other=i?g.away:g.home,fav=String(side.id)===String(q.favId);
-  U.odds=[q.a,q.b];U.custom=!(q.a===1&&q.b===1);U.customTxt=q.label==='Even'?'':q.label;U.text=qbNm(side)+' ML v '+qbNm(other);
+  U.odds=[q.a,q.b];U.custom=![[1,1],[2,1],[3,1],[4,1]].some(([a,b])=>a===+q.a&&b===+q.b);U.customTxt=U.custom&&q.label!=='Even'?q.label:'';U.text=qbNm(side)+' ML v '+qbNm(other);
   U.rdEd={k:'ml',ml:1,t:qbNm(side),o:qbNm(other),l:null,sp:'mcbb',d:g.day||'',fav:fav?qbNm(side):qbNm(other)};U.wk='game';U.whenPick=false;render()}
 function vB27(){
   b27Seen();b27DropStale();
