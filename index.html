@@ -788,11 +788,11 @@ main,#main{padding-left:16px;padding-right:16px}
  nav>a.nt,nav>a.nd,nav>button{min-height:40px;padding:3px 2px}
 }
 @media (min-width:900px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-/* game card: 🏠 + W-L inside the pill; long names ellipsize instead of crowding them */
+/* game card: W-L stays in the pill. The home icon sits just right of the pill, with the favorite and underdog icons. */
 .gm .chip.big{min-width:0}
 .gm .chip.big .cn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ghome,.grec{flex:none;white-space:nowrap}
-.ghome{margin-left:4px}
+.ggrid .gside .nm>.ghome{margin-left:0;font-size:16px;line-height:1;align-self:center}
 .grec{display:inline-block;margin-left:6px;font-size:.8em;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
 .gm .gow .opill{font-size:14px;line-height:20px;padding:0 9px}
 .ggrid .gow{height:24px}
@@ -1726,9 +1726,10 @@ function gameCard(g){
   const row=(s,other)=>{
     const lose=fin&&!s.win;const tag=g.line?(String(dog)===String(s.id)?' <span title="betting underdog">🐶</span>':(String(g.line.fav)===String(s.id)?' <span title="betting favorite">⭐</span>':'')):'';
     /*<GAMES-EVEN>*/const fn=esc((D.teams[s.id]||{}).name||s.name||s.short||s.id);/*</GAMES-EVEN>*/
-    /*<SYNC1>*/// home team gets a 🏠 and every side shows its W-L inside the pill; both sit outside the name span so a long name truncates instead of crowding them
-    const extra=(other==='H'&&!g.neutral?'<span class="ghome" title="Home">🏠</span>':'')+'<span class="grec">'+rec(s.id)+'</span>';
-    const ch=chip(s.id,{big:1,name:s.short,cn:1}).replace('<span class="cn','<span title="'+fn+'" class="cn').replace(/<\/a>$/,extra+'</a>');/*</SYNC1>*/
+    /*<SYNC1>*/// W-L stays in the pill. The home icon sits just right of the pill, with the favorite and underdog icons, so the name keeps the pill width.
+    const extra='<span class="grec">'+rec(s.id)+'</span>';
+    const home=other==='H'&&!g.neutral?'<span class="ghome" title="Home">🏠</span>':'';
+    const ch=chip(s.id,{big:1,name:s.short,cn:1}).replace('<span class="cn','<span title="'+fn+'" class="cn').replace(/<\/a>$/,extra+'</a>')+home;/*</SYNC1>*/
     if(window.SHARED_UI&&SHARED_UI.gameRow)return SHARED_UI.gameRow({chip:ch,seed:s.seed,tag,owners:s.owners&&s.owners.length?opills(s.owners):'',scores:(fin||live)?hsHtml(g,s,s===g.away):'',lose,hs1:(fin||live)&&s===g.away&&!!(hsLs(g,g.away)||hsLs(g,g.home))},esc);
     return `<div class="gside${lose?' lose':''}${(fin||live)&&s===g.away&&(hsLs(g,g.away)||hsLs(g,g.home))?' hs1':''}"><div class="nm">${/*<GAMES-EVEN>*/ch/*</GAMES-EVEN>*/}${s.seed?`<span class="seed">(${s.seed})</span>`:''}${tag}</div>${/*<GAMES-EVEN>*/`<div class="gow"${s.owners&&s.owners.length?'':' aria-hidden="true"'}>${opills(s.owners)||'&nbsp;'}</div>`/*</GAMES-EVEN>*/}<div class="sc2">${(fin||live)?hsHtml(g,s,s===g.away):''}</div></div>`};
   let head=`<span>${fin?'':live?'<b class="good">LIVE</b>'/*<REFRESH-NOW>*/+(g._lv&&g._lv.detail?' <span class="mut">'+esc(g._lv.detail)+'</span>':'')/*</REFRESH-NOW>*/:'<b>'+/*<GAMES-LOCAL>*/gTime(g)/*</GAMES-LOCAL>*/+'</b>'}</span>`;
